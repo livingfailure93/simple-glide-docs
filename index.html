@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Glide - Documentation</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="page-wrap">
+<div class="format-selector" id="top">
+<span class="format-label">View:</span>
+<a href="index.html" class="format-link active">Multi-Page</a>
+<a href="single-page.html" class="format-link">Single Page</a>
+</div>
+<nav class="navbar"><ul>
+<li><a href="index.html" class="active">Home</a></li>
+<li><a href="quick-start.html">Quick Start</a></li>
+<li><a href="generating.html">Generating</a></li>
+<li><a href="api-reference.html">API Reference</a></li>
+<li><a href="demos.html">Demo</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="about.html">About</a></li>
+</ul></nav>
+<div class="hero">
+<h1>Simple Glide</h1>
+<p class="tagline">One line, one rule: it glides until something stops it. Cover every tile.</p>
+<p class="sub-tagline">A one-line, slide-to-fill puzzle generator for Unity. Every board is built so it can be won, solved to prove how many ways there are and rated from how often a player would get it wrong.</p>
+</div>
+<div class="page-layout">
+<aside class="toc">
+<h3>On this page</h3>
+<ul>
+<li><a href="#what">What it is</a></li>
+<li><a href="#rules">The rules</a></li>
+<li><a href="#extras">The extras</a></li>
+<li><a href="#features">What you get</a></li>
+<li><a href="#start">Where to go next</a></li>
+</ul>
+</aside>
+<main class="content">
+<div class="figures three">
+<figure><img src="assets/board.png" alt="A 7 by 7 board with numbers, arrows and two pairs of portals"><figcaption>A puzzle with everything on it</figcaption></figure>
+<figure><img src="assets/answer.png" alt="The same board with its whole answer drawn as one line"><figcaption>Its answer key</figcaption></figure>
+<figure><img src="assets/print.png" alt="The same board in black on white"><figcaption>The sheet to print</figcaption></figure>
+</div>
+
+<div class="section">
+<h2 id="what">What it is</h2>
+<p>Simple Glide makes puzzles where a piece glides in a straight line until something stops it, leaving a line behind that it
+can't cross. The player wins by covering every open tile. You choose the size, the shape, the difficulty and the extras, and it
+builds the puzzles, solves them, rates them and saves them as assets.</p>
+<p>You can use it in three ways: make levels in the editor and save them as ScriptableObjects, make new ones in your running
+game, or export them as pictures for print, a puzzle book or a web page. A complete 3D demo game with 160 levels is included,
+and you can take it apart for your own.</p>
+</div>
+
+<div class="section">
+<h2 id="rules">The rules</h2>
+<div class="feature-grid three">
+<div class="feature-card"><h4>Glide until you stop</h4><p>Pick up, right, down or left. The piece keeps going until the edge of the board, an Obstacle or its own line is in the way.</p></div>
+<div class="feature-card"><h4>The line is a wall</h4><p>Every tile the piece passes is covered for good. The start counts as covered from the beginning.</p></div>
+<div class="feature-card"><h4>Cover every tile</h4><p>The puzzle is won when no open tile is left, wherever the piece ends up. If the piece can't move and tiles are left, the player takes moves back or starts again.</p></div>
+</div>
+<p>After the first move there are usually only two ways to go, so a board looks easy. The hard part is that a wrong turn often
+looks fine for many more moves before it traps you.</p>
+</div>
+
+<div class="section">
+<h2 id="extras">The extras</h2>
+<p>Everything here is optional, and you can put all of it on one board.</p>
+<div class="wide"><table>
+<tr><th>Extra</th><th>What it does</th></tr>
+<tr><td><strong>Player picks the start</strong></td><td>The player chooses the tile to start on, and only some of them can win. This makes puzzles much harder.</td></tr>
+<tr><td><strong>Numbers</strong></td><td>Tiles to cross in order. Each one is shut, like an Obstacle, until the one before it is covered. In code they are called <code>Checkpoints</code>.</td></tr>
+<tr><td><strong>Arrows</strong></td><td>A piece that glides onto an arrow goes on the way it points. If that way is blocked, it rests there.</td></tr>
+<tr><td><strong>Portals</strong></td><td>A piece that glides into one end comes out of the other and keeps going the same way. Each pair works once.</td></tr>
+<tr><td><strong>Shapes</strong></td><td>Cross, ring, diamond, circle, heart, L, T, U or a shape you type yourself.</td></tr>
+</table></div>
+<p>Everything on the board has a shape of its own as well as a colour: Obstacles stand up, numbers have digits, arrows point and
+portals have letters. No player has to tell two things apart by colour.</p>
+</div>
+
+<div class="section">
+<h2 id="features">What you get</h2>
+<div class="feature-grid">
+<div class="feature-card"><h4>Boards that can be won</h4><p>The generator plays the winning line first and builds the board around it, so every board has an answer, and the answer is stored with it.</p></div>
+<div class="feature-card"><h4>One way to win, proven</h4><p>With this on, the solver searches the whole puzzle to prove there is exactly one answer. The rare board where that can't be done says so.</p></div>
+<div class="feature-card"><h4>Difficulty that means something</h4><p>1 to 5 stars, worked out from the exact chance that a sensible player wins an attempt. The scale is the same for every size and every extra.</p></div>
+<div class="feature-card"><h4>26 presets and an Auto button</h4><p>Pick a preset to start from. Auto finds settings that can't work together, changes them and tells you what it changed.</p></div>
+<div class="feature-card"><h4>Packs without repeats</h4><p>Make up to 100 puzzles at a time in the window, all different, turned and mirrored copies included. They can climb from easy to hard.</p></div>
+<div class="feature-card"><h4>Hints that are right</h4><p>Ask for the next move from any position, or find out that it can't be won any more. The answer comes from the solver, not a guess.</p></div>
+<div class="feature-card"><h4>Pictures</h4><p>Save any puzzle as a PNG or SVG, in colour or black on white to print, with or without the answer.</p></div>
+<div class="feature-card"><h4>A complete 3D demo</h4><p>A menu, 160 levels, endless puzzles, undo, hints, sound and effects in URP, HDRP and the Built-in pipeline.</p></div>
+</div>
+</div>
+
+<div class="section">
+<h2 id="start">Where to go next</h2>
+<p>Open <strong>Window &gt; Living Failure &gt; Simple Glide &gt; Glide Generator</strong>, press <strong>Presets</strong>, pick
+one and press <strong>Generate</strong>. The <a href="quick-start.html">Quick Start</a> takes it from there, up to a puzzle that
+runs in your own game. To just play, open <code>Assets/SimpleGlide/Scenes/SimpleGlideDemo.unity</code> and press Play.</p>
+</div>
+</main>
+</div>
+<div class="footer">Simple Glide by Living Failure. <a href="#top">Back to top</a></div>
+</div>
+</body>
+</html>

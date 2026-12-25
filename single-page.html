@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Glide - Documentation (single page)</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="page-wrap">
+<div class="format-selector" id="top">
+<span class="format-label">View:</span>
+<a href="index.html" class="format-link">Multi-Page</a>
+<a href="single-page.html" class="format-link active">Single Page</a>
+</div>
+<div class="page-layout">
+<aside class="toc">
+<h3>Contents</h3>
+<ul>
+<li><a href="#index">Home</a></li>
+<li><a href="#quick-start">Quick Start</a></li>
+<li><a href="#generating">Generating</a></li>
+<li><a href="#api-reference">API Reference</a></li>
+<li><a href="#demos">Demo</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+<li><a href="#about">About</a></li>
+</ul>
+</aside>
+<main class="content">
+<div class="hero" id="index">
+<h1>Simple Glide</h1>
+<p class="tagline">One line, one rule: it glides until something stops it. Cover every tile.</p>
+<p class="sub-tagline">A one-line, slide-to-fill puzzle generator for Unity. Every board is built so it can be won, solved to prove how many ways there are and rated from how often a player would get it wrong.</p>
+</div>
+<div class="figures three">
+<figure><img src="assets/board.png" alt="A 7 by 7 board with numbers, arrows and two pairs of portals"><figcaption>A puzzle with everything on it</figcaption></figure>
+<figure><img src="assets/answer.png" alt="The same board with its whole answer drawn as one line"><figcaption>Its answer key</figcaption></figure>
+<figure><img src="assets/print.png" alt="The same board in black on white"><figcaption>The sheet to print</figcaption></figure>
+</div>
+
+<div class="section">
+<h2 id="index-what">What it is</h2>
+<p>Simple Glide makes puzzles where a piece glides in a straight line until something stops it, leaving a line behind that it
+can't cross. The player wins by covering every open tile. You choose the size, the shape, the difficulty and the extras, and it
+builds the puzzles, solves them, rates them and saves them as assets.</p>
+<p>You can use it in three ways: make levels in the editor and save them as ScriptableObjects, make new ones in your running
+game, or export them as pictures for print, a puzzle book or a web page. A complete 3D demo game with 160 levels is included,
+and you can take it apart for your own.</p>
+</div>
+
+<div class="section">
+<h2 id="index-rules">The rules</h2>
+<div class="feature-grid three">
+<div class="feature-card"><h4>Glide until you stop</h4><p>Pick up, right, down or left. The piece keeps going until the edge of the board, an Obstacle or its own line is in the way.</p></div>
+<div class="feature-card"><h4>The line is a wall</h4><p>Every tile the piece passes is covered for good. The start counts as covered from the beginning.</p></div>
+<div class="feature-card"><h4>Cover every tile</h4><p>The puzzle is won when no open tile is left, wherever the piece ends up. If the piece can't move and tiles are left, the player takes moves back or starts again.</p></div>
+</div>
+<p>After the first move there are usually only two ways to go, so a board looks easy. The hard part is that a wrong turn often
+looks fine for many more moves before it traps you.</p>
+</div>
+
+<div class="section">
+<h2 id="index-extras">The extras</h2>
+<p>Everything here is optional, and you can put all of it on one board.</p>
+<div class="wide"><table>
+<tr><th>Extra</th><th>What it does</th></tr>
+<tr><td><strong>Player picks the start</strong></td><td>The player chooses the tile to start on, and only some of them can win. This makes puzzles much harder.</td></tr>
+<tr><td><strong>Numbers</strong></td><td>Tiles to cross in order. Each one is shut, like an Obstacle, until the one before it is covered. In code they are called <code>Checkpoints</code>.</td></tr>
+<tr><td><strong>Arrows</strong></td><td>A piece that glides onto an arrow goes on the way it points. If that way is blocked, it rests there.</td></tr>
+<tr><td><strong>Portals</strong></td><td>A piece that glides into one end comes out of the other and keeps going the same way. Each pair works once.</td></tr>
+<tr><td><strong>Shapes</strong></td><td>Cross, ring, diamond, circle, heart, L, T, U or a shape you type yourself.</td></tr>
+</table></div>
+<p>Everything on the board has a shape of its own as well as a colour: Obstacles stand up, numbers have digits, arrows point and
+portals have letters. No player has to tell two things apart by colour.</p>
+</div>
+
+<div class="section">
+<h2 id="index-features">What you get</h2>
+<div class="feature-grid">
+<div class="feature-card"><h4>Boards that can be won</h4><p>The generator plays the winning line first and builds the board around it, so every board has an answer, and the answer is stored with it.</p></div>
+<div class="feature-card"><h4>One way to win, proven</h4><p>With this on, the solver searches the whole puzzle to prove there is exactly one answer. The rare board where that can't be done says so.</p></div>
+<div class="feature-card"><h4>Difficulty that means something</h4><p>1 to 5 stars, worked out from the exact chance that a sensible player wins an attempt. The scale is the same for every size and every extra.</p></div>
+<div class="feature-card"><h4>26 presets and an Auto button</h4><p>Pick a preset to start from. Auto finds settings that can't work together, changes them and tells you what it changed.</p></div>
+<div class="feature-card"><h4>Packs without repeats</h4><p>Make up to 100 puzzles at a time in the window, all different, turned and mirrored copies included. They can climb from easy to hard.</p></div>
+<div class="feature-card"><h4>Hints that are right</h4><p>Ask for the next move from any position, or find out that it can't be won any more. The answer comes from the solver, not a guess.</p></div>
+<div class="feature-card"><h4>Pictures</h4><p>Save any puzzle as a PNG or SVG, in colour or black on white to print, with or without the answer.</p></div>
+<div class="feature-card"><h4>A complete 3D demo</h4><p>A menu, 160 levels, endless puzzles, undo, hints, sound and effects in URP, HDRP and the Built-in pipeline.</p></div>
+</div>
+</div>
+
+<div class="section">
+<h2 id="index-start">Where to go next</h2>
+<p>Open <strong>Window &gt; Living Failure &gt; Simple Glide &gt; Glide Generator</strong>, press <strong>Presets</strong>, pick
+one and press <strong>Generate</strong>. The <a href="#quick-start">Quick Start</a> takes it from there, up to a puzzle that
+runs in your own game. To just play, open <code>Assets/SimpleGlide/Scenes/SimpleGlideDemo.unity</code> and press Play.</p>
+</div>
+
+<div class="hero" id="quick-start">
+<h1>Quick Start</h1>
+<p class="tagline">From an empty window to a puzzle in your own game.</p>
+</div>
+
+
+<div class="section">
+<h2 id="quick-start-window">1. Open the generator</h2>
+<p>Go to <strong>Window &gt; Living Failure &gt; Simple Glide &gt; Glide Generator</strong>. The settings are on the left and the
+puzzles you make show up on the right.</p>
+<figure><img src="assets/window.png" alt="The Glide Generator window with settings on the left and a puzzle on the right"><figcaption>The window after move 6 of the answer. Point at a tile and it says what that tile does right now.</figcaption></figure>
+</div>
+
+<div class="section">
+<h2 id="quick-start-generate">2. Make some puzzles</h2>
+<p>Press <strong>Presets</strong> and pick <em>Everything/Medium</em>. Set <strong>Puzzles</strong> to 8 and press
+<strong>Generate 8</strong>. Each puzzle appears as soon as it is found, and <strong>Cancel</strong> keeps the ones you have so
+far. The editor stays usable while it works.</p>
+<div class="callout tip"><p>If a yellow box says <em>Auto would change</em>, two of your settings can't work together. Press
+<strong>Auto</strong> to let it fix them, or ignore it and see what you get.</p></div>
+</div>
+
+<div class="section">
+<h2 id="quick-start-look">3. Look at one</h2>
+<ul>
+<li><strong>Play</strong> shows the answer a move at a time, and the <strong>Move</strong> slider stops at any move.</li>
+<li><strong>Show answer</strong> draws the whole answer as one line.</li>
+<li><strong>Facts</strong> lists the tiles to cover, the length of the answer, how many ways there are to win and how many tries a sensible player needs.</li>
+<li><strong>Export</strong> saves the puzzle as a picture.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2 id="quick-start-save">4. Save it</h2>
+<p><strong>Save this puzzle</strong> writes one puzzle asset and <strong>Save all 8 as a pack</strong> writes the whole set as
+one asset. Select a saved one to look at it, check it or swap it for another in the Inspector.</p>
+</div>
+
+<div class="section">
+<h2 id="quick-start-use">5. Use it in your game</h2>
+<p>Put a pack in a field and read the puzzles from it:</p>
+<pre><code>using SimpleGlide;
+using UnityEngine;
+
+public class Levels : MonoBehaviour
+{
+    public GlidePuzzlePack pack;   // drag your pack in here
+
+    void Start()
+    {
+        GlideData puzzle = pack.Get(0);
+        Debug.Log(GlideAudit.Short(puzzle));   // "7 x 7, 2 stars, one way to win"
+    }
+}</code></pre>
+<p>Then play it with <code>GlideRules</code>, the same rules the solver uses:</p>
+<pre><code>GlidePlay play = GlideRules.NewGame(puzzle);
+if (puzzle.PickStart) GlideRules.TryStart(puzzle, play, puzzle.Start);   // or the tile the player picks
+
+var path = new List&lt;int&gt;();   // the tiles this move covers, in order, for your animation
+if (GlideRules.TryMove(puzzle, play, Dirs.East, path, out string reason))
+{
+    if (GlideRules.IsSolved(puzzle, play)) Debug.Log("Won!");
+    else if (GlideRules.IsStuck(puzzle, play)) Debug.Log("No way on: undo or restart.");
+}
+else Debug.Log(reason);   // why the piece can't go that way</code></pre>
+<p>A cell is one number, <code>y * Width + x</code>, with row 0 at the bottom. <code>play.Line</code> holds the covered cells in
+order, so that is what you draw.</p>
+</div>
+
+<div class="section">
+<h2 id="quick-start-make">6. Or make puzzles while the game runs</h2>
+<pre><code>var settings = GlidePresets.All[2].Make();           // "Classic/Medium"
+var made = GlidePacks.Make(settings, 1, "level-1");   // same seed, same puzzle
+if (made.Full) puzzle = made.Puzzles[0];</code></pre>
+<p>Use <code>GlidePacks.Make</code> even for one puzzle: it keeps trying seeds until a board has the stars you asked for. Most
+boards take well under a second, but run it on another thread so the game never waits for it.
+<a href="#generating-code">Generating</a> shows how.</p>
+</div>
+
+<div class="section">
+<h2 id="quick-start-demo">7. Play the demo</h2>
+<p>Open <code>Assets/SimpleGlide/Scenes/SimpleGlideDemo.unity</code> and press Play. Use the arrow keys or WASD, swipe, or tap
+beside the piece. To play your own pack, drag it into <strong>Packs</strong> on the <code>GlideDemo</code> component and it shows
+up on the menu. More on the <a href="#demos">Demo</a> page.</p>
+</div>
+
+<div class="hero" id="generating">
+<h1>Generating</h1>
+<p class="tagline">Every setting, what it changes and what you can expect from it.</p>
+</div>
+<p>Each setting below is a control in the window and a field of <code>GlideSettings</code>. The numbers on this page were
+measured on generated boards.</p>
+
+<div class="section">
+<h2 id="generating-how">How a board is made</h2>
+<p>The generator starts with the answer. It plays at random until the piece is stuck, and turns every tile left over into an
+Obstacle, so the line it just played covers everything. A board like that is always winnable but hardly has a choice in it, so
+the generator then keeps changing it, up to <code>Effort</code> times, and keeps each change that makes it better: closer to the
+stars you asked for, or harder when you asked for none.</p>
+<p>The same settings and seed always make the same board. Every puzzle stores both, so you can always make it again.</p>
+</div>
+
+<div class="section">
+<h2 id="generating-board">Board</h2>
+<div class="wide"><table>
+<tr><th>In the window</th><th>In code</th><th>What it does</th></tr>
+<tr><td>Shape</td><td><code>Outline</code></td><td>Full, Cross, Ring, Diamond, Circle, Heart, L, T, U or Custom. The rim of a shape stops the piece like the edge does.</td></tr>
+<tr><td>Width, Height</td><td><code>Width</code>, <code>Height</code></td><td>2 to 16 tiles each way.</td></tr>
+<tr><td>Open tiles %</td><td><code>Open</code></td><td>At least this much of the board is open and the rest are Obstacles (40 to 90, normally 65). More open tiles make longer lines. A very big or very small board can fall a little short of a high number.</td></tr>
+</table></div>
+<h3>Your own shape</h3>
+<p>Choose <strong>Custom</strong> and type rows of text. <code>#</code> is a tile and <code>.</code> is none, the top row comes
+first and all rows have the same length. If the shape falls apart into pieces, the largest one is used.</p>
+<pre><code>var s = new GlideSettings { Outline = BoardOutline.Custom, CustomShape = new[]
+{
+    ".####.",
+    "######",
+    "##..##",
+    "######",
+    ".####.",
+} };</code></pre>
+</div>
+
+<div class="section">
+<h2 id="generating-difficulty">Difficulty</h2>
+<div class="wide"><table>
+<tr><th>In the window</th><th>In code</th><th>What it does</th></tr>
+<tr><td>Stars</td><td><code>Stars</code></td><td>1 to 5, or 0 for the hardest board a short search finds.</td></tr>
+<tr><td>Player picks start</td><td><code>PickStart</code></td><td>The player chooses the tile to start on. This is the strongest way to make a puzzle harder.</td></tr>
+<tr><td>One way to win</td><td><code>Unique</code></td><td>Exactly one answer: one route, and one start when the player picks it. On by default.</td></tr>
+<tr><td>Effort</td><td><code>Effort</code></td><td>How many changes to try per board (50 to 50,000, normally 1,000). More makes harder boards and takes longer.</td></tr>
+</table></div>
+</div>
+
+<div class="section">
+<h2 id="generating-stars">What the stars mean</h2>
+<p>The stars come from <strong>how many attempts a sensible player needs</strong> on average before winning, without undo. Simple
+Glide works that out exactly for two players: a careful one who never cuts tiles off, and a sharp one who also spots tiles that
+can only be a dead end. The number is the (geometric) middle of the two.</p>
+<div class="wide"><table>
+<tr><th>Stars</th><th>Word</th><th>Attempts on average</th></tr>
+<tr><td>1</td><td>Easy</td><td>up to 5</td></tr>
+<tr><td>2</td><td>Medium</td><td>up to 14</td></tr>
+<tr><td>3</td><td>Hard</td><td>up to 40</td></tr>
+<tr><td>4</td><td>Very hard</td><td>up to 150</td></tr>
+<tr><td>5</td><td>Brutal</td><td>more than 150</td></tr>
+</table></div>
+<p>The scale is the same for every board. The number itself is in <code>GlideData.Attempts</code>, which is handy for sorting
+levels that have the same stars.</p>
+<h3>Which stars a board can have</h3>
+<p>Not every board can have every star, and the window says which ones yours can. <code>GlidePresets.StarRange</code> gives the
+same answer in code. Roughly:</p>
+<ul>
+<li>With a given start and no extras, boards go up to 3 stars. From 8 x 8 a longer search (Effort 6,000) reaches 4.</li>
+<li>For 5 stars, add six or more arrows on a board of 8 x 8 or bigger (a pair of portals counts as two arrows), or let the player pick the start.</li>
+<li>When the player picks the start and only one works, big boards can't be easy: finding that one tile already takes many attempts. Turn off One way to win for easier ones.</li>
+<li>Rings and diamonds leave few choices, so they stay at 2 or 3 stars with a given start.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2 id="generating-extras">Extras</h2>
+<div class="wide"><table>
+<tr><th>In the window</th><th>In code</th><th>What it does</th></tr>
+<tr><td>Numbers</td><td><code>Checkpoints</code></td><td>0, or 2 to 9 numbers to cross in order. The generator makes the answer stop against numbers that are still shut, so they matter. They change how a puzzle feels more than how hard it is: many numbers can even make it a little easier.</td></tr>
+<tr><td>Arrows</td><td><code>Arrows</code></td><td>0 to 9. The generator puts them where the answer would have gone straight on without them. They make boards harder.</td></tr>
+<tr><td>Portal pairs</td><td><code>Portals</code></td><td>0 to 4 pairs. One pair changes little, and four pairs on a 10 x 10 board make it clearly harder.</td></tr>
+</table></div>
+<p>A small board may not have room for everything. <code>GlideAudit.Missing</code> lists what a puzzle didn't get, and the window
+and the Inspectors show it as <em>Not as asked</em>.</p>
+</div>
+
+<div class="section">
+<h2 id="generating-many">Making many</h2>
+<ul>
+<li><strong>Puzzles</strong>: how many to make, up to 100 at a time. New ones are added to the set unless <strong>Replace the set</strong> is on.</li>
+<li><strong>Climb to</strong>: start at your Stars (1 when they are Any) and get harder up to this many, with about as many puzzles of each.</li>
+<li><strong>Seed</strong>: type one to get the same puzzles again, or leave <strong>Random</strong> on.</li>
+</ul>
+<p>No two puzzles in a set are the same, and turned or mirrored copies count as the same. Small boards run out: with 3 stars, 300
+seeds of a 5 x 5 board gave only 12 different puzzles. When 60 seeds in a row bring nothing new, the pack stops and
+tells you how many it found.</p>
+</div>
+
+<div class="section">
+<h2 id="generating-auto">Presets and Auto</h2>
+<p>The 26 presets were each tried on 40 seeds and gave a board with their stars every time. The word in a name is its stars.</p>
+<div class="wide"><table>
+<tr><th>Group</th><th>Preset</th><th>Board</th><th>Stars</th></tr>
+<tr><td><strong>Classic</strong></td><td>First puzzle</td><td>5 x 5: a first level.</td><td>1</td></tr>
+<tr><td></td><td>Easy</td><td>6 x 6.</td><td>1</td></tr>
+<tr><td></td><td>Medium</td><td>7 x 7.</td><td>2</td></tr>
+<tr><td></td><td>Hard</td><td>8 x 8.</td><td>3</td></tr>
+<tr><td></td><td>Very hard</td><td>10 x 10.</td><td>4</td></tr>
+<tr><td><strong>Relaxed</strong></td><td>Easy, big board</td><td>12 x 12: a long line that hardly ever traps you.</td><td>1</td></tr>
+<tr><td></td><td>Easy, several ways</td><td>8 x 8 with more than one way to win.</td><td>1</td></tr>
+<tr><td><strong>Pick your start</strong></td><td>Easy</td><td>5 x 5, several starts work.</td><td>1</td></tr>
+<tr><td></td><td>Medium</td><td>6 x 6, several starts work.</td><td>2</td></tr>
+<tr><td></td><td>Hard</td><td>5 x 5, only one start works.</td><td>3</td></tr>
+<tr><td></td><td>Very hard</td><td>6 x 6, only one start works.</td><td>4</td></tr>
+<tr><td></td><td>Brutal</td><td>8 x 8, only one start works.</td><td>5</td></tr>
+<tr><td><strong>Numbers</strong></td><td>Easy</td><td>6 x 6 with 3 numbers to cross in order.</td><td>1</td></tr>
+<tr><td></td><td>Medium</td><td>7 x 7 with 4 numbers to cross in order.</td><td>2</td></tr>
+<tr><td></td><td>Hard</td><td>8 x 8 with 6 numbers to cross in order.</td><td>3</td></tr>
+<tr><td><strong>Arrows</strong></td><td>Easy</td><td>6 x 6 with 2 arrows that turn you.</td><td>1</td></tr>
+<tr><td></td><td>Medium</td><td>7 x 7 with 3 arrows that turn you.</td><td>2</td></tr>
+<tr><td></td><td>Very hard</td><td>8 x 8 with 6 arrows that turn you.</td><td>4</td></tr>
+<tr><td><strong>Portals</strong></td><td>Easy</td><td>6 x 6 with a pair of portals.</td><td>1</td></tr>
+<tr><td></td><td>Medium</td><td>7 x 7 with 2 pairs of portals.</td><td>2</td></tr>
+<tr><td></td><td>Very hard</td><td>10 x 10 with 4 pairs of portals.</td><td>4</td></tr>
+<tr><td><strong>Everything</strong></td><td>Medium</td><td>7 x 7 with 3 numbers, 2 arrows and a pair of portals.</td><td>2</td></tr>
+<tr><td></td><td>Very hard</td><td>10 x 10 with 4 numbers, 3 arrows and 2 pairs of portals.</td><td>4</td></tr>
+<tr><td><strong>Shapes</strong></td><td>Medium, heart</td><td>A 10 x 10 heart.</td><td>2</td></tr>
+<tr><td></td><td>Medium, ring</td><td>A 9 x 9 ring with a hole in the middle.</td><td>2</td></tr>
+<tr><td></td><td>Hard, circle</td><td>A 10 x 10 circle.</td><td>3</td></tr>
+</table></div>
+<p><strong>Auto</strong> (<code>GlidePresets.Tune</code>) changes what can't work together and says what it did, for example when
+there are more arrows than a small board can use, or more stars than a shape can have. Before you press it, the window already shows what it would
+change.</p>
+<figure class="small"><img src="assets/auto.png" alt="The settings with a yellow box that says what Auto would change"><figcaption>Nine arrows and five stars are too much for this 7 x 7 board.</figcaption></figure>
+</div>
+
+<div class="section">
+<h2 id="generating-code">From code</h2>
+<p><code>GlidePacks.Make</code> is the one to use. It tries seeds until a board has the stars and the single way to win you asked
+for, and leaves out repeats. It is plain C# and never touches Unity's objects, so it can run on another thread:</p>
+<pre><code>async Task&lt;GlideData&gt; NewPuzzle(string seed, CancellationToken cancel)
+{
+    var settings = new GlideSettings { Width = 8, Height = 8, Stars = 3, Arrows = 3 };
+    var made = await Task.Run(() =&gt; GlidePacks.Make(settings, 1, seed, cancel: cancel));
+    return made.Full ? made.Puzzles[0] : null;
+}</code></pre>
+<p>A pack of 30 that climbs from 1 to 4 stars:</p>
+<pre><code>var settings = new GlideSettings { Width = 8, Height = 8, Stars = 1, Portals = 3 };
+var climb = GlidePacks.Make(settings, 30, "world-1", toStars: 4);
+Debug.Log($"{climb.Puzzles.Count} of {climb.Asked}, easiest first");</code></pre>
+<p><code>GlideGenerator.Generate</code> makes exactly one board from one seed and takes what comes. Its result says whether the
+stars and the single way to win worked out (<code>StarsMet</code>, <code>Unique</code>).</p>
+</div>
+
+<div class="section">
+<h2 id="generating-time">How long it takes</h2>
+<p>On a desktop computer: 60 boards of 7 x 7 in under 2 seconds and about 4 seconds at worst for a preset or an Endless puzzle of the demo.
+Big boards where the player picks the start and very high Effort take longest, up to 16 seconds for a 16 x 16 board at the highest Effort.
+Asking for stars a board can't have also costs time, because every seed is tried in vain.</p>
+</div>
+
+<div class="hero" id="api-reference">
+<h1>API Reference</h1>
+<p class="tagline">The classes you will use, by what you want to do.</p>
+</div>
+<p>Everything is in the namespace <code>SimpleGlide</code>, and the demo is in <code>SimpleGlide.Demo</code>. The core is plain C#
+without package dependencies. Every public member also has a comment in the source, so your editor shows it while you type.</p>
+
+<div class="section">
+<h2 id="api-reference-basics">Cells and directions</h2>
+<p>A cell is one number: <code>y * Width + x</code>, with row 0 at the bottom. <code>GlideData.Cell(x, y)</code> works it out. A
+direction is a number too: <code>Dirs.North</code> is 0, <code>East</code> 1, <code>South</code> 2 and <code>West</code> 3.</p>
+</div>
+
+<div class="section">
+<h2 id="api-reference-data">GlideData: one puzzle</h2>
+<div class="wide"><table>
+<tr><th>Member</th><th>What it is</th></tr>
+<tr><td><code>Width</code>, <code>Height</code></td><td>The board size, 2 to 16 a side.</td></tr>
+<tr><td><code>Start</code>, <code>PickStart</code></td><td>The start. When the player picks it, <code>Start</code> is part of the answer, so don't show it.</td></tr>
+<tr><td><code>Obstacles</code>, <code>Outside</code></td><td>Cells the piece can't enter, and cells that aren't part of a shaped board. Draw the second kind as nothing.</td></tr>
+<tr><td><code>Checkpoints</code>, <code>Arrows</code>, <code>Portals</code></td><td>The numbers in order, the arrows (<code>Cell</code>, <code>Dir</code>) and the pairs of portals (<code>A</code>, <code>B</code>).</td></tr>
+<tr><td><code>Solution</code></td><td>A way to win, as directions.</td></tr>
+<tr><td><code>Stars</code>, <code>Attempts</code></td><td>The difficulty. 0 when it isn't rated or can't be won.</td></tr>
+<tr><td><code>Unique</code>, <code>Proven</code></td><td>There is exactly one way to win; the search was finished, so the numbers are exact.</td></tr>
+<tr><td><code>Seed</code>, <code>Settings</code>, <code>Generated</code></td><td>What it was made from.</td></tr>
+<tr><td><code>Clone()</code></td><td>A copy you can change.</td></tr>
+</table></div>
+<p>The rules never change a <code>GlideData</code>, so you can play straight from a saved asset.</p>
+</div>
+
+<div class="section">
+<h2 id="api-reference-play">GlideRules and GlidePlay: playing</h2>
+<p><code>GlidePlay</code> is a position. It only holds <code>Line</code>, the covered cells in order, and <code>Cell</code>, where
+the piece is.</p>
+<div class="wide"><table>
+<tr><th>Member</th><th>What it does</th></tr>
+<tr><td><code>NewGame(m)</code></td><td>The first position. The line is empty while the player still has to pick a start.</td></tr>
+<tr><td><code>TryStart(m, play, cell, out reason)</code></td><td>Put the piece on the tile the player picked. It can be changed until the first move.</td></tr>
+<tr><td><code>TryMove(m, play, dir, path, out reason)</code></td><td>Glide. False with a reason, and nothing changed, when the piece can't go that way. <code>path</code> gets the newly covered cells, and two in a row that aren't neighbours are the ends of a portal. There are shorter versions without <code>path</code> or <code>reason</code>.</td></tr>
+<tr><td><code>Blocked(m, play, dir)</code></td><td>What is in the way: <code>None</code>, <code>Edge</code>, <code>Obstacle</code>, <code>Line</code> or <code>Checkpoint</code>.</td></tr>
+<tr><td><code>LegalMoves(m, play)</code></td><td>The directions the piece can go now.</td></tr>
+<tr><td><code>CellsLeft(m, play)</code>, <code>Crossed(m, play)</code></td><td>How many tiles are still to cover, and how many numbers are crossed.</td></tr>
+<tr><td><code>IsSolved(m, play)</code>, <code>IsStuck(m, play)</code></td><td>Won, or no move left.</td></tr>
+<tr><td><code>Hint(m, play, out dir)</code></td><td><code>Move</code> with the next direction, <code>PickStart</code>, <code>Solved</code>, <code>DeadEnd</code> when it can't be won from here, or <code>Unknown</code> when the search ran out.</td></tr>
+<tr><td><code>StartHint(m)</code></td><td>A start that can win.</td></tr>
+<tr><td><code>Goal(m)</code></td><td>The cell the line has to end on, to mark as a goal. -1 without exactly one proven way to win.</td></tr>
+<tr><td><code>Validate(m, out error)</code></td><td>Whether the data makes sense. It says nothing about winning.</td></tr>
+</table></div>
+<h3>Undo</h3>
+<p>The line is the whole position, so remember its length before each move and cut it back:</p>
+<pre><code>var lengths = new Stack&lt;int&gt;();
+
+void Move(int dir)
+{
+    int before = play.Line.Count;
+    if (GlideRules.TryMove(puzzle, play, dir)) lengths.Push(before);
+}
+
+void Undo()
+{
+    if (lengths.Count == 0) return;
+    int keep = lengths.Pop();
+    play.Line.RemoveRange(keep, play.Line.Count - keep);
+}</code></pre>
+<h3>Hints</h3>
+<pre><code>switch (GlideRules.Hint(puzzle, play, out int dir))
+{
+    case GlideHint.Move: Debug.Log("Go " + GlideWords.Way(dir)); break;          // "Go up"
+    case GlideHint.PickStart: Debug.Log("Start on " + GlideRules.StartHint(puzzle)); break;
+    case GlideHint.DeadEnd: Debug.Log("Can't be won from here: undo."); break;
+}</code></pre>
+</div>
+
+<div class="section">
+<h2 id="api-reference-make">Making puzzles</h2>
+<div class="wide"><table>
+<tr><th>Member</th><th>What it does</th></tr>
+<tr><td><code>GlideSettings</code></td><td>What to make. Every field is on the <a href="#generating">Generating</a> page.</td></tr>
+<tr><td><code>GlidePacks.Make(settings, count, seed, toStars, existing, cancel, progress, found)</code></td><td>A set of different puzzles, easiest first, as asked. Only the first three are needed. Puzzles in <code>existing</code> count as already there. Gives <code>Puzzles</code>, <code>Full</code>, <code>Repeats</code> and <code>Misses</code>.</td></tr>
+<tr><td><code>GlidePacks.Key(m)</code></td><td>A text that is the same for two puzzles exactly when they are the same, turned and mirrored copies included.</td></tr>
+<tr><td><code>GlideGenerator.Generate(settings, seed, cancel)</code></td><td>One board from one seed, with <code>Puzzle</code>, <code>Odds</code>, <code>StarsMet</code>, <code>Unique</code> and <code>OpenEnough</code>.</td></tr>
+<tr><td><code>GlidePresets.All</code></td><td>The presets: <code>Name</code>, <code>Description</code> and <code>Make()</code> for a fresh copy of the settings.</td></tr>
+<tr><td><code>GlidePresets.StarRange(settings, out least, out most)</code></td><td>The stars such a board can have.</td></tr>
+<tr><td><code>GlidePresets.Tune(settings, changes)</code></td><td>The Auto button: a corrected copy, and a sentence for each change.</td></tr>
+</table></div>
+<p>Making a puzzle throws an <code>ArgumentException</code> when a custom shape can't be read or a board is too small for its
+shape, and an <code>OperationCanceledException</code> when you cancel.</p>
+</div>
+
+<div class="section">
+<h2 id="api-reference-check">Solving and checking</h2>
+<div class="wide"><table>
+<tr><th>Member</th><th>What it does</th></tr>
+<tr><td><code>GlideSolver.Solve(m, limit)</code></td><td>Looks for ways to win, up to <code>limit</code> of them (2 is enough to know if there is only one). Gives <code>Solutions</code>, <code>Moves</code>, <code>Unique</code> and <code>Impossible</code>.</td></tr>
+<tr><td><code>GlideSolver.SolveFrom(m, play, limit)</code></td><td>The same from a position in play.</td></tr>
+<tr><td><code>GlideOdds.Measure(m)</code></td><td>The exact chances of winning and the <code>Stars</code>. <code>GlideOdds.Word(stars)</code> gives "Easy" to "Brutal".</td></tr>
+<tr><td><code>GlideAudit.Verify(m, out error)</code></td><td>Solves a puzzle again and stores its answer and stars. True when something changed.</td></tr>
+<tr><td><code>GlideAudit.Wins(m, moves)</code></td><td>Whether these directions win.</td></tr>
+<tr><td><code>GlideAudit.Missing(m)</code></td><td>What it didn't get of what its settings asked for, in words.</td></tr>
+<tr><td><code>GlideAudit.Reroll(m, others)</code></td><td>Another puzzle with the same settings, or null.</td></tr>
+<tr><td><code>GlideAudit.Short(m)</code></td><td>One line about it: "7 x 7, 3 stars, one way to win".</td></tr>
+</table></div>
+<h3>A puzzle made by hand</h3>
+<pre><code>var hand = new GlideData { Width = 4, Height = 3, Start = 0 };
+hand.Obstacles.Add(hand.Cell(1, 1));
+hand.Obstacles.Add(hand.Cell(2, 1));
+
+GlideAudit.Verify(hand, out string error);   // solves it and gives it its stars
+if (error != null) Debug.Log("Broken: " + error);
+else if (hand.Stars == 0) Debug.Log("It can't be won.");
+else Debug.Log(GlideAudit.Short(hand));</code></pre>
+</div>
+
+<div class="section">
+<h2 id="api-reference-assets">Saved puzzles</h2>
+<div class="wide"><table>
+<tr><th>Class</th><th>What it does</th></tr>
+<tr><td><code>GlidePuzzleAsset</code></td><td>One puzzle: <code>Puzzle</code>, <code>Label</code>, <code>Stars</code>, <code>Unique</code>.</td></tr>
+<tr><td><code>GlidePuzzlePack</code></td><td>Many: <code>PackName</code>, <code>Count</code>, <code>Get(i)</code>, <code>Puzzles</code>, <code>Add</code>, <code>Replace</code>, <code>Clear</code>.</td></tr>
+<tr><td><code>IPuzzleProvider</code></td><td>Both of them are one, so a single list of ScriptableObjects can take either. <code>AppendTo(levels)</code> adds its puzzles.</td></tr>
+<tr><td><code>PuzzleAssets</code></td><td>Wraps puzzles in these assets in memory, also in a running game.</td></tr>
+</table></div>
+</div>
+
+<div class="section">
+<h2 id="api-reference-pictures">Pictures and words</h2>
+<div class="wide"><table>
+<tr><th>Member</th><th>What it does</th></tr>
+<tr><td><code>GlideExport.Png(m, options)</code></td><td>The bytes of a PNG file.</td></tr>
+<tr><td><code>GlideExport.Svg(m, options)</code></td><td>An SVG document, sharp at any size.</td></tr>
+<tr><td><code>GlideExport.Pixels(m, options, out width, out height, out frame)</code></td><td>Raw RGBA, top row first. <code>frame.CellAt(x, y)</code> finds the cell under a pointer.</td></tr>
+<tr><td><code>ExportOptions</code></td><td><code>Style</code> (<code>AsShown</code>, <code>AnswerKey</code>, <code>Printable</code>, <code>PrintableAnswer</code>), <code>Size</code> in pixels, <code>Step</code> to show the board after some moves, and <code>Legend</code>.</td></tr>
+<tr><td><code>GlideWords</code></td><td>A puzzle in words: <code>Steps</code> (a line per move), <code>Facts</code>, <code>Tile</code> (what a tile does right now) and <code>Way</code>.</td></tr>
+</table></div>
+<pre><code>var options = new ExportOptions { Style = ExportStyle.PrintableAnswer, Size = 2048 };
+File.WriteAllBytes("answer.png", GlideExport.Png(puzzle, options));</code></pre>
+</div>
+
+<div class="hero" id="demos">
+<h1>Demo</h1>
+<p class="tagline">A complete 3D game, made in code, to play or to take apart.</p>
+</div>
+<figure><img src="assets/menu.png" alt="The demo's menu with the first boards, the level packs and eight kinds of endless puzzle"><figcaption>The menu</figcaption></figure>
+
+<div class="section">
+<h2 id="demos-scene">The scene</h2>
+<p>Open <code>Assets/SimpleGlide/Scenes/SimpleGlideDemo.unity</code> and press Play. Everything is made in code by one component,
+<code>GlideDemo</code>: there are no prefabs, models, textures or audio files. It needs the Input System package (Active Input
+Handling on <em>Input System Package</em> or <em>Both</em>) and Unity UI.</p>
+<ul>
+<li><strong>Start here</strong>: ten boards that bring in one new thing at a time.</li>
+<li><strong>Level packs</strong>: eight packs of 20 levels, from easy to hard. Every level is open from the start.</li>
+<li><strong>Endless</strong>: eight kinds of puzzle at the difficulty you pick. The next puzzle is made while you play this one.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2 id="demos-controls">Controls</h2>
+<div class="wide"><table>
+<tr><th>Key</th><th>What it does</th></tr>
+<tr><td><kbd>Arrow keys</kbd> or <kbd>WASD</kbd></td><td>Glide. Swiping works too, and so does a tap beside the piece.</td></tr>
+<tr><td><kbd>U</kbd>, <kbd>Backspace</kbd> or <kbd>Ctrl+Z</kbd></td><td>Undo</td></tr>
+<tr><td><kbd>R</kbd></td><td>Restart</td></tr>
+<tr><td><kbd>H</kbd></td><td>Hint: points out the next move, or says how many moves to take back</td></tr>
+<tr><td><kbd>T</kbd></td><td>Warn me: a sign as soon as the puzzle can't be won any more (off by default)</td></tr>
+<tr><td><kbd>G</kbd></td><td>Show goal: a flag on the tile where the line has to end (off by default)</td></tr>
+<tr><td><kbd>N</kbd> and <kbd>B</kbd></td><td>Next and previous board. After a win, <kbd>Space</kbd> or <kbd>Enter</kbd> also goes on.</td></tr>
+<tr><td><kbd>M</kbd></td><td>Sound on or off</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Menu, or one step back</td></tr>
+</table></div>
+<p>Moving, picking a start and all the buttons also work with touch.</p>
+</div>
+
+<div class="section">
+<h2 id="demos-help">Hints, warnings and the goal</h2>
+<figure><img src="assets/goal.png" alt="A board with a checkered flag on the tile where the line has to end"><figcaption>Show goal: the flag marks where the line has to end.</figcaption></figure>
+<p>Warnings and the goal are off to begin with, because noticing a trap is the puzzle and a flag lets you work backwards. The flag
+only shows on boards proven to have exactly one way to win. On others the line may end somewhere else, so the button is greyed out:
+that is 8 of the 160 levels.</p>
+</div>
+
+<div class="section">
+<h2 id="demos-packs">Your own levels</h2>
+<p>Drag your packs into <strong>Packs</strong> on the <code>GlideDemo</code> component. They show up on the menu in that order,
+and longer packs get more pages. The eight that come with it are in <code>Assets/SimpleGlide/Generated</code>:</p>
+<div class="wide"><table>
+<tr><th>Pack</th><th>Boards</th><th>Stars</th></tr>
+<tr><td>Classic</td><td>4 x 4 to 10 x 10</td><td>1 to 4</td></tr>
+<tr><td>Numbers</td><td>5 x 5 to 10 x 10</td><td>1 to 4</td></tr>
+<tr><td>Arrows</td><td>5 x 5 to 10 x 10</td><td>1 to 5</td></tr>
+<tr><td>Portals</td><td>5 x 5 to 10 x 10</td><td>1 to 5</td></tr>
+<tr><td>Shapes</td><td>7 x 7 to 12 x 12</td><td>1 to 4</td></tr>
+<tr><td>Pick your start</td><td>4 x 4 to 9 x 9</td><td>1 to 5</td></tr>
+<tr><td>Everything</td><td>6 x 6 to 10 x 10</td><td>1 to 5</td></tr>
+<tr><td>Big boards</td><td>11 x 11 to 16 x 16</td><td>1 to 5</td></tr>
+</table></div>
+<figure><img src="assets/levels.png" alt="The list of levels of the Arrows pack"><figcaption>A pack's levels</figcaption></figure>
+</div>
+
+<div class="section">
+<h2 id="demos-parts">Using its parts</h2>
+<p>The parts work without the menu. This plays a puzzle with keys, swipes and taps on a board of your own:</p>
+<pre><code>using SimpleGlide;
+using SimpleGlide.Demo;
+using UnityEngine;
+
+public class MyGame : MonoBehaviour
+{
+    public GlidePuzzleAsset level;
+
+    void Start()
+    {
+        GlideDemo.Stage(transform);   // the demo's light and table (optional)
+        var board = new GameObject("Board", typeof(GlideBoardView));
+        var game = board.AddComponent&lt;GlideGame&gt;();
+        game.Camera = Camera.main;
+        game.Won += g =&gt; Debug.Log($"Covered in {g.Moves} moves");
+        game.Message += words =&gt; { if (words != "") Debug.Log(words); };
+        game.Begin(level.Puzzle);
+        game.View.FrameCamera(Camera.main);
+    }
+}</code></pre>
+<div class="wide"><table>
+<tr><th>Class</th><th>What it does</th></tr>
+<tr><td><code>GlideBoardView</code></td><td>Builds a puzzle in 3D and shows any position (<code>Build</code>, <code>Show</code>, <code>Draw</code>, <code>FrameCamera</code>).</td></tr>
+<tr><td><code>GlideGame</code></td><td>Plays it: input, gliding, undo, hints, warnings. Drive it yourself with <code>Glide</code>, <code>Undo</code>, <code>Restart</code> and <code>ShowHint</code>, or turn off <code>KeyboardInput</code> and <code>PointerInput</code>.</td></tr>
+<tr><td><code>GlideHud</code>, <code>GlideMenu</code></td><td>The game screen and the menu.</td></tr>
+<tr><td><code>GlideDeals</code>, <code>GlideEndless</code></td><td>Endless puzzles, always one ahead on another thread, and the settings behind each kind.</td></tr>
+<tr><td><code>GlideSounds</code>, <code>GlideEffects</code></td><td>Sound and small flying bits, driven by <code>GlideGame.Moment</code>. Listen to that event to play your own.</td></tr>
+</table></div>
+</div>
+
+<div class="section">
+<h2 id="demos-pipelines">Render pipelines</h2>
+<p>The demo runs in URP, HDRP and the Built-in pipeline without any setup, and Windows builds were checked in all three. Before a
+build, a small editor script writes one material (<code>Runtime/Demo/Resources/SimpleGlideLook.mat</code>) so Unity keeps the
+shader the demo needs. You can delete it, because the next build writes it again.</p>
+<p>In HDRP the demo sets its own exposure, sky and sun. Turn off <strong>Hdrp Look</strong> on the component to use yours.</p>
+</div>
+
+<div class="hero" id="troubleshooting">
+<h1>Troubleshooting</h1>
+<p class="tagline">What the messages mean and what to do about them.</p>
+</div>
+
+
+<div class="section">
+<h2 id="troubleshooting-fewer">"Found 12 of 40"</h2>
+<p>There weren't more different boards to find. The message says how many were repeats and how many missed the stars or the
+single way to win. Small boards run out quickly, because turned and mirrored copies count as the same puzzle. Make the board bigger, ask
+for fewer things at once, or press <strong>Auto</strong>.</p>
+</div>
+
+<div class="section">
+<h2 id="troubleshooting-asked">"Not as asked"</h2>
+<p>The puzzle works, but it didn't get everything, for example 2 arrows instead of 4. The stars and the single way to win are
+kept for every puzzle in a set, while numbers, arrows, portals and open tiles depend on the room there is. In a pack's Inspector,
+<strong>Swap &gt; The ones not as asked</strong> looks for better ones.</p>
+</div>
+
+<div class="section">
+<h2 id="troubleshooting-rare">"Rare here" and "Auto would change"</h2>
+<p>Your board hardly ever has that many stars, so the search may take long and find little. The line under <strong>Stars</strong>
+says which ones it can have. To get harder boards, let the player pick the start, or add portals or arrows on a bigger board.</p>
+</div>
+
+<div class="section">
+<h2 id="troubleshooting-slow">It takes long</h2>
+<ul>
+<li>Lower <strong>Effort</strong>. 1,000 is plenty for most boards.</li>
+<li>Ask for stars the board can have.</li>
+<li>In your game, call <code>GlidePacks.Make</code> on another thread and make the next puzzle while this one is played, as the demo's <code>GlideDeals</code> does.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2 id="troubleshooting-hand">A puzzle made by hand has no stars</h2>
+<p>Press <strong>Check</strong> in its Inspector, or call <code>GlideAudit.Verify</code>. It solves the puzzle and stores the answer
+and the stars. If it says the puzzle can't be won, no order of moves covers every tile.</p>
+</div>
+
+<div class="section">
+<h2 id="troubleshooting-goal">There is no goal flag</h2>
+<p>The flag needs a board that is proven to have exactly one way to win. On others the line may end somewhere else, so
+<code>GlideRules.Goal</code> gives -1 and the button in the demo is greyed out.</p>
+</div>
+
+<div class="section">
+<h2 id="troubleshooting-input">The demo doesn't react to keys or taps</h2>
+<p>It reads the Input System package. Set <strong>Project Settings &gt; Player &gt; Active Input Handling</strong> to <em>Input
+System Package</em> or <em>Both</em>.</p>
+</div>
+
+<div class="section">
+<h2 id="troubleshooting-pink">The demo is pink or too bright</h2>
+<ul>
+<li><strong>Pink in a build</strong>: the material that keeps the shader is written before each build. If the Console said <em>No lit shader found for the active render pipeline</em>, give your pipeline asset a default material.</li>
+<li><strong>Wrong brightness in HDRP</strong>: keep <strong>Hdrp Look</strong> on in <code>GlideDemo</code>. With it off, your own volumes and lights decide, and HDRP's sun is measured in lux.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2 id="troubleshooting-webgl">WebGL</h2>
+<p>WebGL has no threads, so <code>Task.Run</code> doesn't work there. Call <code>GlidePacks.Make</code> directly, or ship saved
+packs. The demo makes a puzzle on the spot when it is asked for one, so a hard one can freeze the page for a few seconds. The demo
+hasn't been tested in a WebGL build.</p>
+</div>
+
+<div class="section">
+<h2 id="troubleshooting-progress">Reset the demo's progress</h2>
+<p>The demo keeps what you solved in PlayerPrefs, under keys that begin with <code>SimpleGlide.</code>: <code>SimpleGlide.Board.0</code>,
+<code>SimpleGlide.Pack.Classic.0</code>, <code>SimpleGlide.Endless.Classic.1</code> and <code>SimpleGlide.Muted</code>. Delete the
+ones you want to forget. A pack's progress goes by its name, so a renamed pack starts fresh.</p>
+</div>
+
+<div class="section">
+<h2 id="troubleshooting-seeds">Seeds and versions</h2>
+<p>A seed and its settings make the same puzzle within a version of Simple Glide. A later version with a better generator may make
+another one. Saved puzzles hold the whole board, so they never change.</p>
+</div>
+
+<div class="section">
+<h2 id="troubleshooting-ask">Still stuck?</h2>
+<p>Write to <a href="mailto:livingfailuregames@gmail.com">livingfailuregames@gmail.com</a> with your Unity version. If it is about a
+puzzle, add its seed (the <strong>Copy</strong> button is under the picture) and its settings.</p>
+</div>
+
+<div class="hero" id="about">
+<h1>About</h1>
+<p class="tagline">Simple Glide 1.0 by Living Failure</p>
+</div>
+
+
+<div class="section">
+<h2 id="about-about">About Simple Glide</h2>
+<p>Simple Glide generates one-line puzzles where the piece keeps gliding until something stops it. Version 1.0 was made and
+tested with Unity 6000.6 in URP, HDRP and the Built-in pipeline.</p>
+</div>
+
+<div class="section">
+<h2 id="about-inside">What's in the package</h2>
+<div class="wide"><table>
+<tr><th>Folder</th><th>What it holds</th></tr>
+<tr><td><code>Runtime</code></td><td>The core: generator, solver, rules, pictures and ScriptableObjects. The demo is in <code>Runtime/Demo</code>, an assembly of its own that you can delete.</td></tr>
+<tr><td><code>Editor</code></td><td>The Glide Generator window, the Inspectors and this documentation's menu.</td></tr>
+<tr><td><code>Scenes</code></td><td>The demo scene.</td></tr>
+<tr><td><code>Generated</code></td><td>The demo's eight level packs. The window saves here too unless you pick another folder.</td></tr>
+<tr><td><code>Documentation</code></td><td>These pages. They work offline.</td></tr>
+</table></div>
+</div>
+
+<div class="section">
+<h2 id="about-tested">How it was tested</h2>
+<ul>
+<li>84 automatic tests cover the rules, solver, generator, packs, pictures and presets. One of them compares the solver with a plain search on every 3 x 4 board there is.</li>
+<li>Thousands of random settings were tried, and every board they made was checked and played to the end.</li>
+<li>Bugs were planted in the code on purpose to see that the tests catch them.</li>
+<li>All 160 levels were checked, and the demo was played by script in the editor and in Windows builds in all three pipelines.</li>
+</ul>
+<p>Phones, Mac and WebGL haven't been tested yet.</p>
+</div>
+
+<div class="section">
+<h2 id="about-more">More from Living Failure</h2>
+<p><strong>Simple Hamiltonian</strong>: draw one line through every tile, on square and hex boards.</p>
+<p><strong>Simple Ice Slide</strong>: slide until something stops you and reach the goal in the fewest moves.</p>
+<p><strong>Simple Conveyor</strong>: belts carry the piece until it rests on a stop tile.</p>
+<p><strong>Simple Match</strong>: match-3 puzzles solved exactly, with bonus pieces and refill levels.</p>
+<p><strong>Simple Tumble</strong>: roll a cube so the right face lands on the goal.</p>
+<p><strong>Simple Color Sort</strong>: ball and water sort puzzles.</p>
+<p><strong>Simple Maze</strong>: mazes on square, hex, triangle and circular grids.</p>
+<p><strong>Simple Klotski</strong>: sliding-block puzzles in five modes.</p>
+<p><strong>Simple States</strong>: switch-and-state logic puzzles in four modes.</p>
+<p><strong>Simple Connect</strong>: connect pairs, rotate pipes or rebuild a network.</p>
+<p class="muted">All on the Unity Asset Store.</p>
+</div>
+
+<div class="section">
+<h2 id="about-support">Support</h2>
+<p>Questions, bugs and ideas are welcome at <a href="mailto:livingfailuregames@gmail.com">livingfailuregames@gmail.com</a>.</p>
+</div>
+
+<div class="section">
+<h2 id="about-license">License</h2>
+<p>Simple Glide is sold under the Unity Asset Store End User License Agreement. Use it in your games and tools, but don't resell or
+share the source as an asset.</p>
+</div>
+
+</main>
+</div>
+<div class="footer">Simple Glide by Living Failure. <a href="#top">Back to top</a></div>
+</div>
+</body>
+</html>

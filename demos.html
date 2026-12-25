@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo - Simple Glide</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="page-wrap">
+<div class="format-selector" id="top">
+<span class="format-label">View:</span>
+<a href="demos.html" class="format-link active">Multi-Page</a>
+<a href="single-page.html#demos" class="format-link">Single Page</a>
+</div>
+<nav class="navbar"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="quick-start.html">Quick Start</a></li>
+<li><a href="generating.html">Generating</a></li>
+<li><a href="api-reference.html">API Reference</a></li>
+<li><a href="demos.html" class="active">Demo</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="about.html">About</a></li>
+</ul></nav>
+<div class="hero">
+<h1>Demo</h1>
+<p class="tagline">A complete 3D game, made in code, to play or to take apart.</p>
+</div>
+<div class="page-layout">
+<aside class="toc">
+<h3>On this page</h3>
+<ul>
+<li><a href="#scene">The scene</a></li>
+<li><a href="#controls">Controls</a></li>
+<li><a href="#help">Hints, warnings and the goal</a></li>
+<li><a href="#packs">Your own levels</a></li>
+<li><a href="#parts">Using its parts</a></li>
+<li><a href="#pipelines">Render pipelines</a></li>
+</ul>
+</aside>
+<main class="content">
+<figure><img src="assets/menu.png" alt="The demo's menu with the first boards, the level packs and eight kinds of endless puzzle"><figcaption>The menu</figcaption></figure>
+
+<div class="section">
+<h2 id="scene">The scene</h2>
+<p>Open <code>Assets/SimpleGlide/Scenes/SimpleGlideDemo.unity</code> and press Play. Everything is made in code by one component,
+<code>GlideDemo</code>: there are no prefabs, models, textures or audio files. It needs the Input System package (Active Input
+Handling on <em>Input System Package</em> or <em>Both</em>) and Unity UI.</p>
+<ul>
+<li><strong>Start here</strong>: ten boards that bring in one new thing at a time.</li>
+<li><strong>Level packs</strong>: eight packs of 20 levels, from easy to hard. Every level is open from the start.</li>
+<li><strong>Endless</strong>: eight kinds of puzzle at the difficulty you pick. The next puzzle is made while you play this one.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2 id="controls">Controls</h2>
+<div class="wide"><table>
+<tr><th>Key</th><th>What it does</th></tr>
+<tr><td><kbd>Arrow keys</kbd> or <kbd>WASD</kbd></td><td>Glide. Swiping works too, and so does a tap beside the piece.</td></tr>
+<tr><td><kbd>U</kbd>, <kbd>Backspace</kbd> or <kbd>Ctrl+Z</kbd></td><td>Undo</td></tr>
+<tr><td><kbd>R</kbd></td><td>Restart</td></tr>
+<tr><td><kbd>H</kbd></td><td>Hint: points out the next move, or says how many moves to take back</td></tr>
+<tr><td><kbd>T</kbd></td><td>Warn me: a sign as soon as the puzzle can't be won any more (off by default)</td></tr>
+<tr><td><kbd>G</kbd></td><td>Show goal: a flag on the tile where the line has to end (off by default)</td></tr>
+<tr><td><kbd>N</kbd> and <kbd>B</kbd></td><td>Next and previous board. After a win, <kbd>Space</kbd> or <kbd>Enter</kbd> also goes on.</td></tr>
+<tr><td><kbd>M</kbd></td><td>Sound on or off</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Menu, or one step back</td></tr>
+</table></div>
+<p>Moving, picking a start and all the buttons also work with touch.</p>
+</div>
+
+<div class="section">
+<h2 id="help">Hints, warnings and the goal</h2>
+<figure><img src="assets/goal.png" alt="A board with a checkered flag on the tile where the line has to end"><figcaption>Show goal: the flag marks where the line has to end.</figcaption></figure>
+<p>Warnings and the goal are off to begin with, because noticing a trap is the puzzle and a flag lets you work backwards. The flag
+only shows on boards proven to have exactly one way to win. On others the line may end somewhere else, so the button is greyed out:
+that is 8 of the 160 levels.</p>
+</div>
+
+<div class="section">
+<h2 id="packs">Your own levels</h2>
+<p>Drag your packs into <strong>Packs</strong> on the <code>GlideDemo</code> component. They show up on the menu in that order,
+and longer packs get more pages. The eight that come with it are in <code>Assets/SimpleGlide/Generated</code>:</p>
+<div class="wide"><table>
+<tr><th>Pack</th><th>Boards</th><th>Stars</th></tr>
+<tr><td>Classic</td><td>4 x 4 to 10 x 10</td><td>1 to 4</td></tr>
+<tr><td>Numbers</td><td>5 x 5 to 10 x 10</td><td>1 to 4</td></tr>
+<tr><td>Arrows</td><td>5 x 5 to 10 x 10</td><td>1 to 5</td></tr>
+<tr><td>Portals</td><td>5 x 5 to 10 x 10</td><td>1 to 5</td></tr>
+<tr><td>Shapes</td><td>7 x 7 to 12 x 12</td><td>1 to 4</td></tr>
+<tr><td>Pick your start</td><td>4 x 4 to 9 x 9</td><td>1 to 5</td></tr>
+<tr><td>Everything</td><td>6 x 6 to 10 x 10</td><td>1 to 5</td></tr>
+<tr><td>Big boards</td><td>11 x 11 to 16 x 16</td><td>1 to 5</td></tr>
+</table></div>
+<figure><img src="assets/levels.png" alt="The list of levels of the Arrows pack"><figcaption>A pack's levels</figcaption></figure>
+</div>
+
+<div class="section">
+<h2 id="parts">Using its parts</h2>
+<p>The parts work without the menu. This plays a puzzle with keys, swipes and taps on a board of your own:</p>
+<pre><code>using SimpleGlide;
+using SimpleGlide.Demo;
+using UnityEngine;
+
+public class MyGame : MonoBehaviour
+{
+    public GlidePuzzleAsset level;
+
+    void Start()
+    {
+        GlideDemo.Stage(transform);   // the demo's light and table (optional)
+        var board = new GameObject("Board", typeof(GlideBoardView));
+        var game = board.AddComponent&lt;GlideGame&gt;();
+        game.Camera = Camera.main;
+        game.Won += g =&gt; Debug.Log($"Covered in {g.Moves} moves");
+        game.Message += words =&gt; { if (words != "") Debug.Log(words); };
+        game.Begin(level.Puzzle);
+        game.View.FrameCamera(Camera.main);
+    }
+}</code></pre>
+<div class="wide"><table>
+<tr><th>Class</th><th>What it does</th></tr>
+<tr><td><code>GlideBoardView</code></td><td>Builds a puzzle in 3D and shows any position (<code>Build</code>, <code>Show</code>, <code>Draw</code>, <code>FrameCamera</code>).</td></tr>
+<tr><td><code>GlideGame</code></td><td>Plays it: input, gliding, undo, hints, warnings. Drive it yourself with <code>Glide</code>, <code>Undo</code>, <code>Restart</code> and <code>ShowHint</code>, or turn off <code>KeyboardInput</code> and <code>PointerInput</code>.</td></tr>
+<tr><td><code>GlideHud</code>, <code>GlideMenu</code></td><td>The game screen and the menu.</td></tr>
+<tr><td><code>GlideDeals</code>, <code>GlideEndless</code></td><td>Endless puzzles, always one ahead on another thread, and the settings behind each kind.</td></tr>
+<tr><td><code>GlideSounds</code>, <code>GlideEffects</code></td><td>Sound and small flying bits, driven by <code>GlideGame.Moment</code>. Listen to that event to play your own.</td></tr>
+</table></div>
+</div>
+
+<div class="section">
+<h2 id="pipelines">Render pipelines</h2>
+<p>The demo runs in URP, HDRP and the Built-in pipeline without any setup, and Windows builds were checked in all three. Before a
+build, a small editor script writes one material (<code>Runtime/Demo/Resources/SimpleGlideLook.mat</code>) so Unity keeps the
+shader the demo needs. You can delete it, because the next build writes it again.</p>
+<p>In HDRP the demo sets its own exposure, sky and sun. Turn off <strong>Hdrp Look</strong> on the component to use yours.</p>
+</div>
+</main>
+</div>
+<div class="footer">Simple Glide by Living Failure. <a href="#top">Back to top</a></div>
+</div>
+</body>
+</html>

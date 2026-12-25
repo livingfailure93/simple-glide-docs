@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Generating - Simple Glide</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="page-wrap">
+<div class="format-selector" id="top">
+<span class="format-label">View:</span>
+<a href="generating.html" class="format-link active">Multi-Page</a>
+<a href="single-page.html#generating" class="format-link">Single Page</a>
+</div>
+<nav class="navbar"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="quick-start.html">Quick Start</a></li>
+<li><a href="generating.html" class="active">Generating</a></li>
+<li><a href="api-reference.html">API Reference</a></li>
+<li><a href="demos.html">Demo</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="about.html">About</a></li>
+</ul></nav>
+<div class="hero">
+<h1>Generating</h1>
+<p class="tagline">Every setting, what it changes and what you can expect from it.</p>
+</div>
+<div class="page-layout">
+<aside class="toc">
+<h3>On this page</h3>
+<ul>
+<li><a href="#how">How a board is made</a></li>
+<li><a href="#board">Board</a></li>
+<li><a href="#difficulty">Difficulty</a></li>
+<li><a href="#stars">What the stars mean</a></li>
+<li><a href="#extras">Extras</a></li>
+<li><a href="#many">Making many</a></li>
+<li><a href="#auto">Presets and Auto</a></li>
+<li><a href="#code">From code</a></li>
+<li><a href="#time">How long it takes</a></li>
+</ul>
+</aside>
+<main class="content">
+<p>Each setting below is a control in the window and a field of <code>GlideSettings</code>. The numbers on this page were
+measured on generated boards.</p>
+
+<div class="section">
+<h2 id="how">How a board is made</h2>
+<p>The generator starts with the answer. It plays at random until the piece is stuck, and turns every tile left over into an
+Obstacle, so the line it just played covers everything. A board like that is always winnable but hardly has a choice in it, so
+the generator then keeps changing it, up to <code>Effort</code> times, and keeps each change that makes it better: closer to the
+stars you asked for, or harder when you asked for none.</p>
+<p>The same settings and seed always make the same board. Every puzzle stores both, so you can always make it again.</p>
+</div>
+
+<div class="section">
+<h2 id="board">Board</h2>
+<div class="wide"><table>
+<tr><th>In the window</th><th>In code</th><th>What it does</th></tr>
+<tr><td>Shape</td><td><code>Outline</code></td><td>Full, Cross, Ring, Diamond, Circle, Heart, L, T, U or Custom. The rim of a shape stops the piece like the edge does.</td></tr>
+<tr><td>Width, Height</td><td><code>Width</code>, <code>Height</code></td><td>2 to 16 tiles each way.</td></tr>
+<tr><td>Open tiles %</td><td><code>Open</code></td><td>At least this much of the board is open and the rest are Obstacles (40 to 90, normally 65). More open tiles make longer lines. A very big or very small board can fall a little short of a high number.</td></tr>
+</table></div>
+<h3>Your own shape</h3>
+<p>Choose <strong>Custom</strong> and type rows of text. <code>#</code> is a tile and <code>.</code> is none, the top row comes
+first and all rows have the same length. If the shape falls apart into pieces, the largest one is used.</p>
+<pre><code>var s = new GlideSettings { Outline = BoardOutline.Custom, CustomShape = new[]
+{
+    ".####.",
+    "######",
+    "##..##",
+    "######",
+    ".####.",
+} };</code></pre>
+</div>
+
+<div class="section">
+<h2 id="difficulty">Difficulty</h2>
+<div class="wide"><table>
+<tr><th>In the window</th><th>In code</th><th>What it does</th></tr>
+<tr><td>Stars</td><td><code>Stars</code></td><td>1 to 5, or 0 for the hardest board a short search finds.</td></tr>
+<tr><td>Player picks start</td><td><code>PickStart</code></td><td>The player chooses the tile to start on. This is the strongest way to make a puzzle harder.</td></tr>
+<tr><td>One way to win</td><td><code>Unique</code></td><td>Exactly one answer: one route, and one start when the player picks it. On by default.</td></tr>
+<tr><td>Effort</td><td><code>Effort</code></td><td>How many changes to try per board (50 to 50,000, normally 1,000). More makes harder boards and takes longer.</td></tr>
+</table></div>
+</div>
+
+<div class="section">
+<h2 id="stars">What the stars mean</h2>
+<p>The stars come from <strong>how many attempts a sensible player needs</strong> on average before winning, without undo. Simple
+Glide works that out exactly for two players: a careful one who never cuts tiles off, and a sharp one who also spots tiles that
+can only be a dead end. The number is the (geometric) middle of the two.</p>
+<div class="wide"><table>
+<tr><th>Stars</th><th>Word</th><th>Attempts on average</th></tr>
+<tr><td>1</td><td>Easy</td><td>up to 5</td></tr>
+<tr><td>2</td><td>Medium</td><td>up to 14</td></tr>
+<tr><td>3</td><td>Hard</td><td>up to 40</td></tr>
+<tr><td>4</td><td>Very hard</td><td>up to 150</td></tr>
+<tr><td>5</td><td>Brutal</td><td>more than 150</td></tr>
+</table></div>
+<p>The scale is the same for every board. The number itself is in <code>GlideData.Attempts</code>, which is handy for sorting
+levels that have the same stars.</p>
+<h3>Which stars a board can have</h3>
+<p>Not every board can have every star, and the window says which ones yours can. <code>GlidePresets.StarRange</code> gives the
+same answer in code. Roughly:</p>
+<ul>
+<li>With a given start and no extras, boards go up to 3 stars. From 8 x 8 a longer search (Effort 6,000) reaches 4.</li>
+<li>For 5 stars, add six or more arrows on a board of 8 x 8 or bigger (a pair of portals counts as two arrows), or let the player pick the start.</li>
+<li>When the player picks the start and only one works, big boards can't be easy: finding that one tile already takes many attempts. Turn off One way to win for easier ones.</li>
+<li>Rings and diamonds leave few choices, so they stay at 2 or 3 stars with a given start.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2 id="extras">Extras</h2>
+<div class="wide"><table>
+<tr><th>In the window</th><th>In code</th><th>What it does</th></tr>
+<tr><td>Numbers</td><td><code>Checkpoints</code></td><td>0, or 2 to 9 numbers to cross in order. The generator makes the answer stop against numbers that are still shut, so they matter. They change how a puzzle feels more than how hard it is: many numbers can even make it a little easier.</td></tr>
+<tr><td>Arrows</td><td><code>Arrows</code></td><td>0 to 9. The generator puts them where the answer would have gone straight on without them. They make boards harder.</td></tr>
+<tr><td>Portal pairs</td><td><code>Portals</code></td><td>0 to 4 pairs. One pair changes little, and four pairs on a 10 x 10 board make it clearly harder.</td></tr>
+</table></div>
+<p>A small board may not have room for everything. <code>GlideAudit.Missing</code> lists what a puzzle didn't get, and the window
+and the Inspectors show it as <em>Not as asked</em>.</p>
+</div>
+
+<div class="section">
+<h2 id="many">Making many</h2>
+<ul>
+<li><strong>Puzzles</strong>: how many to make, up to 100 at a time. New ones are added to the set unless <strong>Replace the set</strong> is on.</li>
+<li><strong>Climb to</strong>: start at your Stars (1 when they are Any) and get harder up to this many, with about as many puzzles of each.</li>
+<li><strong>Seed</strong>: type one to get the same puzzles again, or leave <strong>Random</strong> on.</li>
+</ul>
+<p>No two puzzles in a set are the same, and turned or mirrored copies count as the same. Small boards run out: with 3 stars, 300
+seeds of a 5 x 5 board gave only 12 different puzzles. When 60 seeds in a row bring nothing new, the pack stops and
+tells you how many it found.</p>
+</div>
+
+<div class="section">
+<h2 id="auto">Presets and Auto</h2>
+<p>The 26 presets were each tried on 40 seeds and gave a board with their stars every time. The word in a name is its stars.</p>
+<div class="wide"><table>
+<tr><th>Group</th><th>Preset</th><th>Board</th><th>Stars</th></tr>
+<tr><td><strong>Classic</strong></td><td>First puzzle</td><td>5 x 5: a first level.</td><td>1</td></tr>
+<tr><td></td><td>Easy</td><td>6 x 6.</td><td>1</td></tr>
+<tr><td></td><td>Medium</td><td>7 x 7.</td><td>2</td></tr>
+<tr><td></td><td>Hard</td><td>8 x 8.</td><td>3</td></tr>
+<tr><td></td><td>Very hard</td><td>10 x 10.</td><td>4</td></tr>
+<tr><td><strong>Relaxed</strong></td><td>Easy, big board</td><td>12 x 12: a long line that hardly ever traps you.</td><td>1</td></tr>
+<tr><td></td><td>Easy, several ways</td><td>8 x 8 with more than one way to win.</td><td>1</td></tr>
+<tr><td><strong>Pick your start</strong></td><td>Easy</td><td>5 x 5, several starts work.</td><td>1</td></tr>
+<tr><td></td><td>Medium</td><td>6 x 6, several starts work.</td><td>2</td></tr>
+<tr><td></td><td>Hard</td><td>5 x 5, only one start works.</td><td>3</td></tr>
+<tr><td></td><td>Very hard</td><td>6 x 6, only one start works.</td><td>4</td></tr>
+<tr><td></td><td>Brutal</td><td>8 x 8, only one start works.</td><td>5</td></tr>
+<tr><td><strong>Numbers</strong></td><td>Easy</td><td>6 x 6 with 3 numbers to cross in order.</td><td>1</td></tr>
+<tr><td></td><td>Medium</td><td>7 x 7 with 4 numbers to cross in order.</td><td>2</td></tr>
+<tr><td></td><td>Hard</td><td>8 x 8 with 6 numbers to cross in order.</td><td>3</td></tr>
+<tr><td><strong>Arrows</strong></td><td>Easy</td><td>6 x 6 with 2 arrows that turn you.</td><td>1</td></tr>
+<tr><td></td><td>Medium</td><td>7 x 7 with 3 arrows that turn you.</td><td>2</td></tr>
+<tr><td></td><td>Very hard</td><td>8 x 8 with 6 arrows that turn you.</td><td>4</td></tr>
+<tr><td><strong>Portals</strong></td><td>Easy</td><td>6 x 6 with a pair of portals.</td><td>1</td></tr>
+<tr><td></td><td>Medium</td><td>7 x 7 with 2 pairs of portals.</td><td>2</td></tr>
+<tr><td></td><td>Very hard</td><td>10 x 10 with 4 pairs of portals.</td><td>4</td></tr>
+<tr><td><strong>Everything</strong></td><td>Medium</td><td>7 x 7 with 3 numbers, 2 arrows and a pair of portals.</td><td>2</td></tr>
+<tr><td></td><td>Very hard</td><td>10 x 10 with 4 numbers, 3 arrows and 2 pairs of portals.</td><td>4</td></tr>
+<tr><td><strong>Shapes</strong></td><td>Medium, heart</td><td>A 10 x 10 heart.</td><td>2</td></tr>
+<tr><td></td><td>Medium, ring</td><td>A 9 x 9 ring with a hole in the middle.</td><td>2</td></tr>
+<tr><td></td><td>Hard, circle</td><td>A 10 x 10 circle.</td><td>3</td></tr>
+</table></div>
+<p><strong>Auto</strong> (<code>GlidePresets.Tune</code>) changes what can't work together and says what it did, for example when
+there are more arrows than a small board can use, or more stars than a shape can have. Before you press it, the window already shows what it would
+change.</p>
+<figure class="small"><img src="assets/auto.png" alt="The settings with a yellow box that says what Auto would change"><figcaption>Nine arrows and five stars are too much for this 7 x 7 board.</figcaption></figure>
+</div>
+
+<div class="section">
+<h2 id="code">From code</h2>
+<p><code>GlidePacks.Make</code> is the one to use. It tries seeds until a board has the stars and the single way to win you asked
+for, and leaves out repeats. It is plain C# and never touches Unity's objects, so it can run on another thread:</p>
+<pre><code>async Task&lt;GlideData&gt; NewPuzzle(string seed, CancellationToken cancel)
+{
+    var settings = new GlideSettings { Width = 8, Height = 8, Stars = 3, Arrows = 3 };
+    var made = await Task.Run(() =&gt; GlidePacks.Make(settings, 1, seed, cancel: cancel));
+    return made.Full ? made.Puzzles[0] : null;
+}</code></pre>
+<p>A pack of 30 that climbs from 1 to 4 stars:</p>
+<pre><code>var settings = new GlideSettings { Width = 8, Height = 8, Stars = 1, Portals = 3 };
+var climb = GlidePacks.Make(settings, 30, "world-1", toStars: 4);
+Debug.Log($"{climb.Puzzles.Count} of {climb.Asked}, easiest first");</code></pre>
+<p><code>GlideGenerator.Generate</code> makes exactly one board from one seed and takes what comes. Its result says whether the
+stars and the single way to win worked out (<code>StarsMet</code>, <code>Unique</code>).</p>
+</div>
+
+<div class="section">
+<h2 id="time">How long it takes</h2>
+<p>On a desktop computer: 60 boards of 7 x 7 in under 2 seconds and about 4 seconds at worst for a preset or an Endless puzzle of the demo.
+Big boards where the player picks the start and very high Effort take longest, up to 16 seconds for a 16 x 16 board at the highest Effort.
+Asking for stars a board can't have also costs time, because every seed is tried in vain.</p>
+</div>
+</main>
+</div>
+<div class="footer">Simple Glide by Living Failure. <a href="#top">Back to top</a></div>
+</div>
+</body>
+</html>

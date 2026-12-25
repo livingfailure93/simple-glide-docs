@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Troubleshooting - Simple Glide</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="page-wrap">
+<div class="format-selector" id="top">
+<span class="format-label">View:</span>
+<a href="troubleshooting.html" class="format-link active">Multi-Page</a>
+<a href="single-page.html#troubleshooting" class="format-link">Single Page</a>
+</div>
+<nav class="navbar"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="quick-start.html">Quick Start</a></li>
+<li><a href="generating.html">Generating</a></li>
+<li><a href="api-reference.html">API Reference</a></li>
+<li><a href="demos.html">Demo</a></li>
+<li><a href="troubleshooting.html" class="active">Troubleshooting</a></li>
+<li><a href="about.html">About</a></li>
+</ul></nav>
+<div class="hero">
+<h1>Troubleshooting</h1>
+<p class="tagline">What the messages mean and what to do about them.</p>
+</div>
+<div class="page-layout">
+<aside class="toc">
+<h3>On this page</h3>
+<ul>
+<li><a href="#fewer">"Found 12 of 40"</a></li>
+<li><a href="#asked">"Not as asked"</a></li>
+<li><a href="#rare">"Rare here" and "Auto would change"</a></li>
+<li><a href="#slow">It takes long</a></li>
+<li><a href="#hand">A puzzle made by hand has no stars</a></li>
+<li><a href="#goal">There is no goal flag</a></li>
+<li><a href="#input">The demo doesn't react to keys or taps</a></li>
+<li><a href="#pink">The demo is pink or too bright</a></li>
+<li><a href="#webgl">WebGL</a></li>
+<li><a href="#progress">Reset the demo's progress</a></li>
+<li><a href="#seeds">Seeds and versions</a></li>
+<li><a href="#ask">Still stuck?</a></li>
+</ul>
+</aside>
+<main class="content">
+
+
+<div class="section">
+<h2 id="fewer">"Found 12 of 40"</h2>
+<p>There weren't more different boards to find. The message says how many were repeats and how many missed the stars or the
+single way to win. Small boards run out quickly, because turned and mirrored copies count as the same puzzle. Make the board bigger, ask
+for fewer things at once, or press <strong>Auto</strong>.</p>
+</div>
+
+<div class="section">
+<h2 id="asked">"Not as asked"</h2>
+<p>The puzzle works, but it didn't get everything, for example 2 arrows instead of 4. The stars and the single way to win are
+kept for every puzzle in a set, while numbers, arrows, portals and open tiles depend on the room there is. In a pack's Inspector,
+<strong>Swap &gt; The ones not as asked</strong> looks for better ones.</p>
+</div>
+
+<div class="section">
+<h2 id="rare">"Rare here" and "Auto would change"</h2>
+<p>Your board hardly ever has that many stars, so the search may take long and find little. The line under <strong>Stars</strong>
+says which ones it can have. To get harder boards, let the player pick the start, or add portals or arrows on a bigger board.</p>
+</div>
+
+<div class="section">
+<h2 id="slow">It takes long</h2>
+<ul>
+<li>Lower <strong>Effort</strong>. 1,000 is plenty for most boards.</li>
+<li>Ask for stars the board can have.</li>
+<li>In your game, call <code>GlidePacks.Make</code> on another thread and make the next puzzle while this one is played, as the demo's <code>GlideDeals</code> does.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2 id="hand">A puzzle made by hand has no stars</h2>
+<p>Press <strong>Check</strong> in its Inspector, or call <code>GlideAudit.Verify</code>. It solves the puzzle and stores the answer
+and the stars. If it says the puzzle can't be won, no order of moves covers every tile.</p>
+</div>
+
+<div class="section">
+<h2 id="goal">There is no goal flag</h2>
+<p>The flag needs a board that is proven to have exactly one way to win. On others the line may end somewhere else, so
+<code>GlideRules.Goal</code> gives -1 and the button in the demo is greyed out.</p>
+</div>
+
+<div class="section">
+<h2 id="input">The demo doesn't react to keys or taps</h2>
+<p>It reads the Input System package. Set <strong>Project Settings &gt; Player &gt; Active Input Handling</strong> to <em>Input
+System Package</em> or <em>Both</em>.</p>
+</div>
+
+<div class="section">
+<h2 id="pink">The demo is pink or too bright</h2>
+<ul>
+<li><strong>Pink in a build</strong>: the material that keeps the shader is written before each build. If the Console said <em>No lit shader found for the active render pipeline</em>, give your pipeline asset a default material.</li>
+<li><strong>Wrong brightness in HDRP</strong>: keep <strong>Hdrp Look</strong> on in <code>GlideDemo</code>. With it off, your own volumes and lights decide, and HDRP's sun is measured in lux.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2 id="webgl">WebGL</h2>
+<p>WebGL has no threads, so <code>Task.Run</code> doesn't work there. Call <code>GlidePacks.Make</code> directly, or ship saved
+packs. The demo makes a puzzle on the spot when it is asked for one, so a hard one can freeze the page for a few seconds. The demo
+hasn't been tested in a WebGL build.</p>
+</div>
+
+<div class="section">
+<h2 id="progress">Reset the demo's progress</h2>
+<p>The demo keeps what you solved in PlayerPrefs, under keys that begin with <code>SimpleGlide.</code>: <code>SimpleGlide.Board.0</code>,
+<code>SimpleGlide.Pack.Classic.0</code>, <code>SimpleGlide.Endless.Classic.1</code> and <code>SimpleGlide.Muted</code>. Delete the
+ones you want to forget. A pack's progress goes by its name, so a renamed pack starts fresh.</p>
+</div>
+
+<div class="section">
+<h2 id="seeds">Seeds and versions</h2>
+<p>A seed and its settings make the same puzzle within a version of Simple Glide. A later version with a better generator may make
+another one. Saved puzzles hold the whole board, so they never change.</p>
+</div>
+
+<div class="section">
+<h2 id="ask">Still stuck?</h2>
+<p>Write to <a href="mailto:livingfailuregames@gmail.com">livingfailuregames@gmail.com</a> with your Unity version. If it is about a
+puzzle, add its seed (the <strong>Copy</strong> button is under the picture) and its settings.</p>
+</div>
+</main>
+</div>
+<div class="footer">Simple Glide by Living Failure. <a href="#top">Back to top</a></div>
+</div>
+</body>
+</html>

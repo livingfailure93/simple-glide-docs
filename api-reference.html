@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API Reference - Simple Glide</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="page-wrap">
+<div class="format-selector" id="top">
+<span class="format-label">View:</span>
+<a href="api-reference.html" class="format-link active">Multi-Page</a>
+<a href="single-page.html#api-reference" class="format-link">Single Page</a>
+</div>
+<nav class="navbar"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="quick-start.html">Quick Start</a></li>
+<li><a href="generating.html">Generating</a></li>
+<li><a href="api-reference.html" class="active">API Reference</a></li>
+<li><a href="demos.html">Demo</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="about.html">About</a></li>
+</ul></nav>
+<div class="hero">
+<h1>API Reference</h1>
+<p class="tagline">The classes you will use, by what you want to do.</p>
+</div>
+<div class="page-layout">
+<aside class="toc">
+<h3>On this page</h3>
+<ul>
+<li><a href="#basics">Cells and directions</a></li>
+<li><a href="#data">GlideData: one puzzle</a></li>
+<li><a href="#play">GlideRules and GlidePlay: playing</a></li>
+<li><a href="#make">Making puzzles</a></li>
+<li><a href="#check">Solving and checking</a></li>
+<li><a href="#assets">Saved puzzles</a></li>
+<li><a href="#pictures">Pictures and words</a></li>
+</ul>
+</aside>
+<main class="content">
+<p>Everything is in the namespace <code>SimpleGlide</code>, and the demo is in <code>SimpleGlide.Demo</code>. The core is plain C#
+without package dependencies. Every public member also has a comment in the source, so your editor shows it while you type.</p>
+
+<div class="section">
+<h2 id="basics">Cells and directions</h2>
+<p>A cell is one number: <code>y * Width + x</code>, with row 0 at the bottom. <code>GlideData.Cell(x, y)</code> works it out. A
+direction is a number too: <code>Dirs.North</code> is 0, <code>East</code> 1, <code>South</code> 2 and <code>West</code> 3.</p>
+</div>
+
+<div class="section">
+<h2 id="data">GlideData: one puzzle</h2>
+<div class="wide"><table>
+<tr><th>Member</th><th>What it is</th></tr>
+<tr><td><code>Width</code>, <code>Height</code></td><td>The board size, 2 to 16 a side.</td></tr>
+<tr><td><code>Start</code>, <code>PickStart</code></td><td>The start. When the player picks it, <code>Start</code> is part of the answer, so don't show it.</td></tr>
+<tr><td><code>Obstacles</code>, <code>Outside</code></td><td>Cells the piece can't enter, and cells that aren't part of a shaped board. Draw the second kind as nothing.</td></tr>
+<tr><td><code>Checkpoints</code>, <code>Arrows</code>, <code>Portals</code></td><td>The numbers in order, the arrows (<code>Cell</code>, <code>Dir</code>) and the pairs of portals (<code>A</code>, <code>B</code>).</td></tr>
+<tr><td><code>Solution</code></td><td>A way to win, as directions.</td></tr>
+<tr><td><code>Stars</code>, <code>Attempts</code></td><td>The difficulty. 0 when it isn't rated or can't be won.</td></tr>
+<tr><td><code>Unique</code>, <code>Proven</code></td><td>There is exactly one way to win; the search was finished, so the numbers are exact.</td></tr>
+<tr><td><code>Seed</code>, <code>Settings</code>, <code>Generated</code></td><td>What it was made from.</td></tr>
+<tr><td><code>Clone()</code></td><td>A copy you can change.</td></tr>
+</table></div>
+<p>The rules never change a <code>GlideData</code>, so you can play straight from a saved asset.</p>
+</div>
+
+<div class="section">
+<h2 id="play">GlideRules and GlidePlay: playing</h2>
+<p><code>GlidePlay</code> is a position. It only holds <code>Line</code>, the covered cells in order, and <code>Cell</code>, where
+the piece is.</p>
+<div class="wide"><table>
+<tr><th>Member</th><th>What it does</th></tr>
+<tr><td><code>NewGame(m)</code></td><td>The first position. The line is empty while the player still has to pick a start.</td></tr>
+<tr><td><code>TryStart(m, play, cell, out reason)</code></td><td>Put the piece on the tile the player picked. It can be changed until the first move.</td></tr>
+<tr><td><code>TryMove(m, play, dir, path, out reason)</code></td><td>Glide. False with a reason, and nothing changed, when the piece can't go that way. <code>path</code> gets the newly covered cells, and two in a row that aren't neighbours are the ends of a portal. There are shorter versions without <code>path</code> or <code>reason</code>.</td></tr>
+<tr><td><code>Blocked(m, play, dir)</code></td><td>What is in the way: <code>None</code>, <code>Edge</code>, <code>Obstacle</code>, <code>Line</code> or <code>Checkpoint</code>.</td></tr>
+<tr><td><code>LegalMoves(m, play)</code></td><td>The directions the piece can go now.</td></tr>
+<tr><td><code>CellsLeft(m, play)</code>, <code>Crossed(m, play)</code></td><td>How many tiles are still to cover, and how many numbers are crossed.</td></tr>
+<tr><td><code>IsSolved(m, play)</code>, <code>IsStuck(m, play)</code></td><td>Won, or no move left.</td></tr>
+<tr><td><code>Hint(m, play, out dir)</code></td><td><code>Move</code> with the next direction, <code>PickStart</code>, <code>Solved</code>, <code>DeadEnd</code> when it can't be won from here, or <code>Unknown</code> when the search ran out.</td></tr>
+<tr><td><code>StartHint(m)</code></td><td>A start that can win.</td></tr>
+<tr><td><code>Goal(m)</code></td><td>The cell the line has to end on, to mark as a goal. -1 without exactly one proven way to win.</td></tr>
+<tr><td><code>Validate(m, out error)</code></td><td>Whether the data makes sense. It says nothing about winning.</td></tr>
+</table></div>
+<h3>Undo</h3>
+<p>The line is the whole position, so remember its length before each move and cut it back:</p>
+<pre><code>var lengths = new Stack&lt;int&gt;();
+
+void Move(int dir)
+{
+    int before = play.Line.Count;
+    if (GlideRules.TryMove(puzzle, play, dir)) lengths.Push(before);
+}
+
+void Undo()
+{
+    if (lengths.Count == 0) return;
+    int keep = lengths.Pop();
+    play.Line.RemoveRange(keep, play.Line.Count - keep);
+}</code></pre>
+<h3>Hints</h3>
+<pre><code>switch (GlideRules.Hint(puzzle, play, out int dir))
+{
+    case GlideHint.Move: Debug.Log("Go " + GlideWords.Way(dir)); break;          // "Go up"
+    case GlideHint.PickStart: Debug.Log("Start on " + GlideRules.StartHint(puzzle)); break;
+    case GlideHint.DeadEnd: Debug.Log("Can't be won from here: undo."); break;
+}</code></pre>
+</div>
+
+<div class="section">
+<h2 id="make">Making puzzles</h2>
+<div class="wide"><table>
+<tr><th>Member</th><th>What it does</th></tr>
+<tr><td><code>GlideSettings</code></td><td>What to make. Every field is on the <a href="generating.html">Generating</a> page.</td></tr>
+<tr><td><code>GlidePacks.Make(settings, count, seed, toStars, existing, cancel, progress, found)</code></td><td>A set of different puzzles, easiest first, as asked. Only the first three are needed. Puzzles in <code>existing</code> count as already there. Gives <code>Puzzles</code>, <code>Full</code>, <code>Repeats</code> and <code>Misses</code>.</td></tr>
+<tr><td><code>GlidePacks.Key(m)</code></td><td>A text that is the same for two puzzles exactly when they are the same, turned and mirrored copies included.</td></tr>
+<tr><td><code>GlideGenerator.Generate(settings, seed, cancel)</code></td><td>One board from one seed, with <code>Puzzle</code>, <code>Odds</code>, <code>StarsMet</code>, <code>Unique</code> and <code>OpenEnough</code>.</td></tr>
+<tr><td><code>GlidePresets.All</code></td><td>The presets: <code>Name</code>, <code>Description</code> and <code>Make()</code> for a fresh copy of the settings.</td></tr>
+<tr><td><code>GlidePresets.StarRange(settings, out least, out most)</code></td><td>The stars such a board can have.</td></tr>
+<tr><td><code>GlidePresets.Tune(settings, changes)</code></td><td>The Auto button: a corrected copy, and a sentence for each change.</td></tr>
+</table></div>
+<p>Making a puzzle throws an <code>ArgumentException</code> when a custom shape can't be read or a board is too small for its
+shape, and an <code>OperationCanceledException</code> when you cancel.</p>
+</div>
+
+<div class="section">
+<h2 id="check">Solving and checking</h2>
+<div class="wide"><table>
+<tr><th>Member</th><th>What it does</th></tr>
+<tr><td><code>GlideSolver.Solve(m, limit)</code></td><td>Looks for ways to win, up to <code>limit</code> of them (2 is enough to know if there is only one). Gives <code>Solutions</code>, <code>Moves</code>, <code>Unique</code> and <code>Impossible</code>.</td></tr>
+<tr><td><code>GlideSolver.SolveFrom(m, play, limit)</code></td><td>The same from a position in play.</td></tr>
+<tr><td><code>GlideOdds.Measure(m)</code></td><td>The exact chances of winning and the <code>Stars</code>. <code>GlideOdds.Word(stars)</code> gives "Easy" to "Brutal".</td></tr>
+<tr><td><code>GlideAudit.Verify(m, out error)</code></td><td>Solves a puzzle again and stores its answer and stars. True when something changed.</td></tr>
+<tr><td><code>GlideAudit.Wins(m, moves)</code></td><td>Whether these directions win.</td></tr>
+<tr><td><code>GlideAudit.Missing(m)</code></td><td>What it didn't get of what its settings asked for, in words.</td></tr>
+<tr><td><code>GlideAudit.Reroll(m, others)</code></td><td>Another puzzle with the same settings, or null.</td></tr>
+<tr><td><code>GlideAudit.Short(m)</code></td><td>One line about it: "7 x 7, 3 stars, one way to win".</td></tr>
+</table></div>
+<h3>A puzzle made by hand</h3>
+<pre><code>var hand = new GlideData { Width = 4, Height = 3, Start = 0 };
+hand.Obstacles.Add(hand.Cell(1, 1));
+hand.Obstacles.Add(hand.Cell(2, 1));
+
+GlideAudit.Verify(hand, out string error);   // solves it and gives it its stars
+if (error != null) Debug.Log("Broken: " + error);
+else if (hand.Stars == 0) Debug.Log("It can't be won.");
+else Debug.Log(GlideAudit.Short(hand));</code></pre>
+</div>
+
+<div class="section">
+<h2 id="assets">Saved puzzles</h2>
+<div class="wide"><table>
+<tr><th>Class</th><th>What it does</th></tr>
+<tr><td><code>GlidePuzzleAsset</code></td><td>One puzzle: <code>Puzzle</code>, <code>Label</code>, <code>Stars</code>, <code>Unique</code>.</td></tr>
+<tr><td><code>GlidePuzzlePack</code></td><td>Many: <code>PackName</code>, <code>Count</code>, <code>Get(i)</code>, <code>Puzzles</code>, <code>Add</code>, <code>Replace</code>, <code>Clear</code>.</td></tr>
+<tr><td><code>IPuzzleProvider</code></td><td>Both of them are one, so a single list of ScriptableObjects can take either. <code>AppendTo(levels)</code> adds its puzzles.</td></tr>
+<tr><td><code>PuzzleAssets</code></td><td>Wraps puzzles in these assets in memory, also in a running game.</td></tr>
+</table></div>
+</div>
+
+<div class="section">
+<h2 id="pictures">Pictures and words</h2>
+<div class="wide"><table>
+<tr><th>Member</th><th>What it does</th></tr>
+<tr><td><code>GlideExport.Png(m, options)</code></td><td>The bytes of a PNG file.</td></tr>
+<tr><td><code>GlideExport.Svg(m, options)</code></td><td>An SVG document, sharp at any size.</td></tr>
+<tr><td><code>GlideExport.Pixels(m, options, out width, out height, out frame)</code></td><td>Raw RGBA, top row first. <code>frame.CellAt(x, y)</code> finds the cell under a pointer.</td></tr>
+<tr><td><code>ExportOptions</code></td><td><code>Style</code> (<code>AsShown</code>, <code>AnswerKey</code>, <code>Printable</code>, <code>PrintableAnswer</code>), <code>Size</code> in pixels, <code>Step</code> to show the board after some moves, and <code>Legend</code>.</td></tr>
+<tr><td><code>GlideWords</code></td><td>A puzzle in words: <code>Steps</code> (a line per move), <code>Facts</code>, <code>Tile</code> (what a tile does right now) and <code>Way</code>.</td></tr>
+</table></div>
+<pre><code>var options = new ExportOptions { Style = ExportStyle.PrintableAnswer, Size = 2048 };
+File.WriteAllBytes("answer.png", GlideExport.Png(puzzle, options));</code></pre>
+</div>
+</main>
+</div>
+<div class="footer">Simple Glide by Living Failure. <a href="#top">Back to top</a></div>
+</div>
+</body>
+</html>

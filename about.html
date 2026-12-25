@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - Simple Glide</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="page-wrap">
+<div class="format-selector" id="top">
+<span class="format-label">View:</span>
+<a href="about.html" class="format-link active">Multi-Page</a>
+<a href="single-page.html#about" class="format-link">Single Page</a>
+</div>
+<nav class="navbar"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="quick-start.html">Quick Start</a></li>
+<li><a href="generating.html">Generating</a></li>
+<li><a href="api-reference.html">API Reference</a></li>
+<li><a href="demos.html">Demo</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="about.html" class="active">About</a></li>
+</ul></nav>
+<div class="hero">
+<h1>About</h1>
+<p class="tagline">Simple Glide 1.0 by Living Failure</p>
+</div>
+<div class="page-layout">
+<aside class="toc">
+<h3>On this page</h3>
+<ul>
+<li><a href="#about">About Simple Glide</a></li>
+<li><a href="#inside">What's in the package</a></li>
+<li><a href="#tested">How it was tested</a></li>
+<li><a href="#more">More from Living Failure</a></li>
+<li><a href="#support">Support</a></li>
+<li><a href="#license">License</a></li>
+</ul>
+</aside>
+<main class="content">
+
+
+<div class="section">
+<h2 id="about">About Simple Glide</h2>
+<p>Simple Glide generates one-line puzzles where the piece keeps gliding until something stops it. Version 1.0 was made and
+tested with Unity 6000.6 in URP, HDRP and the Built-in pipeline.</p>
+</div>
+
+<div class="section">
+<h2 id="inside">What's in the package</h2>
+<div class="wide"><table>
+<tr><th>Folder</th><th>What it holds</th></tr>
+<tr><td><code>Runtime</code></td><td>The core: generator, solver, rules, pictures and ScriptableObjects. The demo is in <code>Runtime/Demo</code>, an assembly of its own that you can delete.</td></tr>
+<tr><td><code>Editor</code></td><td>The Glide Generator window, the Inspectors and this documentation's menu.</td></tr>
+<tr><td><code>Scenes</code></td><td>The demo scene.</td></tr>
+<tr><td><code>Generated</code></td><td>The demo's eight level packs. The window saves here too unless you pick another folder.</td></tr>
+<tr><td><code>Documentation</code></td><td>These pages. They work offline.</td></tr>
+</table></div>
+</div>
+
+<div class="section">
+<h2 id="tested">How it was tested</h2>
+<ul>
+<li>84 automatic tests cover the rules, solver, generator, packs, pictures and presets. One of them compares the solver with a plain search on every 3 x 4 board there is.</li>
+<li>Thousands of random settings were tried, and every board they made was checked and played to the end.</li>
+<li>Bugs were planted in the code on purpose to see that the tests catch them.</li>
+<li>All 160 levels were checked, and the demo was played by script in the editor and in Windows builds in all three pipelines.</li>
+</ul>
+<p>Phones, Mac and WebGL haven't been tested yet.</p>
+</div>
+
+<div class="section">
+<h2 id="more">More from Living Failure</h2>
+<p><strong>Simple Hamiltonian</strong>: draw one line through every tile, on square and hex boards.</p>
+<p><strong>Simple Ice Slide</strong>: slide until something stops you and reach the goal in the fewest moves.</p>
+<p><strong>Simple Conveyor</strong>: belts carry the piece until it rests on a stop tile.</p>
+<p><strong>Simple Match</strong>: match-3 puzzles solved exactly, with bonus pieces and refill levels.</p>
+<p><strong>Simple Tumble</strong>: roll a cube so the right face lands on the goal.</p>
+<p><strong>Simple Color Sort</strong>: ball and water sort puzzles.</p>
+<p><strong>Simple Maze</strong>: mazes on square, hex, triangle and circular grids.</p>
+<p><strong>Simple Klotski</strong>: sliding-block puzzles in five modes.</p>
+<p><strong>Simple States</strong>: switch-and-state logic puzzles in four modes.</p>
+<p><strong>Simple Connect</strong>: connect pairs, rotate pipes or rebuild a network.</p>
+<p class="muted">All on the Unity Asset Store.</p>
+</div>
+
+<div class="section">
+<h2 id="support">Support</h2>
+<p>Questions, bugs and ideas are welcome at <a href="mailto:livingfailuregames@gmail.com">livingfailuregames@gmail.com</a>.</p>
+</div>
+
+<div class="section">
+<h2 id="license">License</h2>
+<p>Simple Glide is sold under the Unity Asset Store End User License Agreement. Use it in your games and tools, but don't resell or
+share the source as an asset.</p>
+</div>
+</main>
+</div>
+<div class="footer">Simple Glide by Living Failure. <a href="#top">Back to top</a></div>
+</div>
+</body>
+</html>

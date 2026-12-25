@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quick Start - Simple Glide</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="page-wrap">
+<div class="format-selector" id="top">
+<span class="format-label">View:</span>
+<a href="quick-start.html" class="format-link active">Multi-Page</a>
+<a href="single-page.html#quick-start" class="format-link">Single Page</a>
+</div>
+<nav class="navbar"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="quick-start.html" class="active">Quick Start</a></li>
+<li><a href="generating.html">Generating</a></li>
+<li><a href="api-reference.html">API Reference</a></li>
+<li><a href="demos.html">Demo</a></li>
+<li><a href="troubleshooting.html">Troubleshooting</a></li>
+<li><a href="about.html">About</a></li>
+</ul></nav>
+<div class="hero">
+<h1>Quick Start</h1>
+<p class="tagline">From an empty window to a puzzle in your own game.</p>
+</div>
+<div class="page-layout">
+<aside class="toc">
+<h3>On this page</h3>
+<ul>
+<li><a href="#window">1. Open the generator</a></li>
+<li><a href="#generate">2. Make some puzzles</a></li>
+<li><a href="#look">3. Look at one</a></li>
+<li><a href="#save">4. Save it</a></li>
+<li><a href="#use">5. Use it in your game</a></li>
+<li><a href="#make">6. Or make puzzles while the game runs</a></li>
+<li><a href="#demo">7. Play the demo</a></li>
+</ul>
+</aside>
+<main class="content">
+
+
+<div class="section">
+<h2 id="window">1. Open the generator</h2>
+<p>Go to <strong>Window &gt; Living Failure &gt; Simple Glide &gt; Glide Generator</strong>. The settings are on the left and the
+puzzles you make show up on the right.</p>
+<figure><img src="assets/window.png" alt="The Glide Generator window with settings on the left and a puzzle on the right"><figcaption>The window after move 6 of the answer. Point at a tile and it says what that tile does right now.</figcaption></figure>
+</div>
+
+<div class="section">
+<h2 id="generate">2. Make some puzzles</h2>
+<p>Press <strong>Presets</strong> and pick <em>Everything/Medium</em>. Set <strong>Puzzles</strong> to 8 and press
+<strong>Generate 8</strong>. Each puzzle appears as soon as it is found, and <strong>Cancel</strong> keeps the ones you have so
+far. The editor stays usable while it works.</p>
+<div class="callout tip"><p>If a yellow box says <em>Auto would change</em>, two of your settings can't work together. Press
+<strong>Auto</strong> to let it fix them, or ignore it and see what you get.</p></div>
+</div>
+
+<div class="section">
+<h2 id="look">3. Look at one</h2>
+<ul>
+<li><strong>Play</strong> shows the answer a move at a time, and the <strong>Move</strong> slider stops at any move.</li>
+<li><strong>Show answer</strong> draws the whole answer as one line.</li>
+<li><strong>Facts</strong> lists the tiles to cover, the length of the answer, how many ways there are to win and how many tries a sensible player needs.</li>
+<li><strong>Export</strong> saves the puzzle as a picture.</li>
+</ul>
+</div>
+
+<div class="section">
+<h2 id="save">4. Save it</h2>
+<p><strong>Save this puzzle</strong> writes one puzzle asset and <strong>Save all 8 as a pack</strong> writes the whole set as
+one asset. Select a saved one to look at it, check it or swap it for another in the Inspector.</p>
+</div>
+
+<div class="section">
+<h2 id="use">5. Use it in your game</h2>
+<p>Put a pack in a field and read the puzzles from it:</p>
+<pre><code>using SimpleGlide;
+using UnityEngine;
+
+public class Levels : MonoBehaviour
+{
+    public GlidePuzzlePack pack;   // drag your pack in here
+
+    void Start()
+    {
+        GlideData puzzle = pack.Get(0);
+        Debug.Log(GlideAudit.Short(puzzle));   // "7 x 7, 2 stars, one way to win"
+    }
+}</code></pre>
+<p>Then play it with <code>GlideRules</code>, the same rules the solver uses:</p>
+<pre><code>GlidePlay play = GlideRules.NewGame(puzzle);
+if (puzzle.PickStart) GlideRules.TryStart(puzzle, play, puzzle.Start);   // or the tile the player picks
+
+var path = new List&lt;int&gt;();   // the tiles this move covers, in order, for your animation
+if (GlideRules.TryMove(puzzle, play, Dirs.East, path, out string reason))
+{
+    if (GlideRules.IsSolved(puzzle, play)) Debug.Log("Won!");
+    else if (GlideRules.IsStuck(puzzle, play)) Debug.Log("No way on: undo or restart.");
+}
+else Debug.Log(reason);   // why the piece can't go that way</code></pre>
+<p>A cell is one number, <code>y * Width + x</code>, with row 0 at the bottom. <code>play.Line</code> holds the covered cells in
+order, so that is what you draw.</p>
+</div>
+
+<div class="section">
+<h2 id="make">6. Or make puzzles while the game runs</h2>
+<pre><code>var settings = GlidePresets.All[2].Make();           // "Classic/Medium"
+var made = GlidePacks.Make(settings, 1, "level-1");   // same seed, same puzzle
+if (made.Full) puzzle = made.Puzzles[0];</code></pre>
+<p>Use <code>GlidePacks.Make</code> even for one puzzle: it keeps trying seeds until a board has the stars you asked for. Most
+boards take well under a second, but run it on another thread so the game never waits for it.
+<a href="generating.html#code">Generating</a> shows how.</p>
+</div>
+
+<div class="section">
+<h2 id="demo">7. Play the demo</h2>
+<p>Open <code>Assets/SimpleGlide/Scenes/SimpleGlideDemo.unity</code> and press Play. Use the arrow keys or WASD, swipe, or tap
+beside the piece. To play your own pack, drag it into <strong>Packs</strong> on the <code>GlideDemo</code> component and it shows
+up on the menu. More on the <a href="demos.html">Demo</a> page.</p>
+</div>
+</main>
+</div>
+<div class="footer">Simple Glide by Living Failure. <a href="#top">Back to top</a></div>
+</div>
+</body>
+</html>
